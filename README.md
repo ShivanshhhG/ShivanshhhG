@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=Shivansh%20Goel&fontSize=56&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Cloud-Native%20%26%20Data%20Infra%20%7C%20Open%20Source%20Contributor&descAlignY=60&descSize=18" width="100%" alt="Shivansh Goel header banner"/>
+  <img src="assets/header.svg" width="100%" alt="Shivansh Goel header banner"/>
 
   <p align="center">
     <a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2800&pause=900&color=7AA2F7&center=true&vCenter=true&width=620&lines=Contributing+to+Kubernetes+(Kueue)+%26+Apache+OSS;Building+with+Go%2C+Python%2C+Java%2C+C%2B%2B+%26+React;Systems%2C+Lakehouse+Catalogs+%26+Distributed+Scheduling;B.Tech+CS+%40+Newton+School+of+Technology%2C+Bangalore" alt="Typing SVG"/></a>
@@ -94,7 +94,7 @@
 
 ---
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=110&section=footer" width="100%" alt="Footer wave"/>
+<img src="assets/footer.svg" width="100%" alt="Footer wave"/>
 
 <p align="center">
   <sub>Auto-updated weekly via GitHub Actions · Always open to collaborating on cloud-native &amp; data infra.</sub>
