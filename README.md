@@ -5,10 +5,12 @@
 
   <p align="center">
     <strong>Open Source Impact</strong><br/><br/>
+    <!-- stats-badges:start -->
     <img src="https://img.shields.io/badge/2026_Public_Commits-147-F6C85F?style=for-the-badge&logo=git&logoColor=black" alt="147 public commits in 2026"/>
     <img src="https://img.shields.io/badge/Public_PRs-221-00D1FF?style=for-the-badge&logo=github&logoColor=white" alt="221 public pull requests"/>
     <img src="https://img.shields.io/badge/Merged_PRs-84-22C55E?style=for-the-badge&logo=git&logoColor=white" alt="84 merged pull requests"/>
     <img src="https://img.shields.io/badge/Open_PRs-44-7C3AED?style=for-the-badge&logo=github&logoColor=white" alt="44 open pull requests"/>
+    <!-- stats-badges:end -->
   </p>
 </div>
 
