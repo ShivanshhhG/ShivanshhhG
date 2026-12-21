@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="880" height="330" role="img" aria-label="Shivansh Goel developer terminal">
+  <defs>
+    <linearGradient id="frame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7aa2f7"/>
+      <stop offset="50%" stop-color="#bb9af7"/>
+      <stop offset="100%" stop-color="#73daca"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; font-size: 13.5px; }
+      .bar { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; font-size: 12.5px; fill: #a9b1d6; }
+      .prompt { fill: #73daca; font-weight: 700; }
+      .cmd { fill: #c0caf5; font-weight: 600; }
+      .key { fill: #7aa2f7; font-weight: 600; }
+      .str { fill: #9ece6a; }
+      .val { fill: #c0caf5; }
+      .tag { fill: #e0af68; font-weight: 700; }
+      .dim { fill: #565f89; }
+      .cursor { fill: #7aa2f7; animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    </style>
+  </defs>
+
+  <rect x="2" y="2" width="876" height="326" rx="14" fill="url(#frame)"/>
+  <rect x="4" y="4" width="872" height="322" rx="12" fill="#1a1b26"/>
+  <path d="M4,16 Q4,4 16,4 L864,4 Q876,4 876,16 L876,38 L4,38 Z" fill="#16161e"/>
+  <line x1="4" y1="38" x2="876" y2="38" stroke="#292e42" stroke-width="1"/>
+
+  <circle cx="26" cy="21" r="6" fill="#f7768e"/>
+  <circle cx="46" cy="21" r="6" fill="#e0af68"/>
+  <circle cx="66" cy="21" r="6" fill="#9ece6a"/>
+  <text x="440" y="25" text-anchor="middle" class="bar">shivansh@github  —  zsh  —  ~/oss</text>
+
+  <g transform="translate(28, 68)">
+    <text x="0" y="0" class="mono"><tspan class="prompt">➜</tspan> <tspan class="cmd">whoami</tspan></text>
+    <text x="0" y="24" class="mono val">Shivansh Goel  <tspan class="dim">|</tspan>  <tspan class="str">B.Tech CS @ Newton School of Technology, Bangalore</tspan></text>
+
+    <text x="0" y="60" class="mono"><tspan class="prompt">➜</tspan> <tspan class="cmd">cat focus.yml</tspan></text>
+    <text x="0" y="84" class="mono"><tspan class="key">kubernetes:</tspan>  <tspan class="val">Kueue (MultiKueue, TAS, DRA) · kubectl · Kustomize · CSI</tspan></text>
+    <text x="0" y="106" class="mono"><tspan class="key">apache:</tspan>      <tspan class="val">Polaris · Iceberg · Arrow · Airflow · YuniKorn</tspan></text>
+    <text x="0" y="128" class="mono"><tspan class="key">opensuse:</tspan>    <tspan class="val">osc (Open Build Service CLI)</tspan></text>
+    <text x="0" y="150" class="mono"><tspan class="key">stack:</tspan>       <tspan class="str">Go · Python · Java · C++ · React · Node.js · Docker · Linux</tspan></text>
+
+    <text x="0" y="186" class="mono"><tspan class="prompt">➜</tspan> <tspan class="cmd">git log --oneline --highlights</tspan></text>
+    <text x="0" y="210" class="mono"><tspan class="tag">kueue#20670</tspan>   <tspan class="val">Fix MultiKueue v0.21 upgrade deletion (backport #21442)</tspan></text>
+    <text x="0" y="232" class="mono"><tspan class="tag">polaris#6276</tspan>  <tspan class="val">Fix federated catalog pagination edge cases</tspan></text>
+    <text x="0" y="254" class="mono"><tspan class="tag">polaris#6285</tspan>  <tspan class="val">Implement Closeable on Spark catalogs</tspan></text>
+  </g>
+  <rect x="28" y="300" width="8" height="15" rx="1" class="cursor"/>
+  <text x="44" y="312" class="mono dim">always shipping in cloud-native &amp; data infra</text>
+</svg>

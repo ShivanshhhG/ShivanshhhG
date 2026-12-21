@@ -1,97 +1,101 @@
 <div align="center">
-  <img src="assets/hero.svg" width="100%" alt="Shivansh Goel — Cloud-Native &amp; Data Infra" />
-  <br/>
-  <br/>
-  <img src="assets/impact.svg" width="100%" alt="Open Source Impact Metrics" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=Shivansh%20Goel&fontSize=56&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Cloud-Native%20%26%20Data%20Infra%20%7C%20Open%20Source%20Contributor&descAlignY=60&descSize=18" width="100%" alt="Shivansh Goel header banner"/>
+
+  <p align="center">
+    <a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2800&pause=900&color=7AA2F7&center=true&vCenter=true&width=620&lines=Contributing+to+Kubernetes+(Kueue)+%26+Apache+OSS;Building+with+Go%2C+Python%2C+Java%2C+C%2B%2B+%26+React;Systems%2C+Lakehouse+Catalogs+%26+Distributed+Scheduling;B.Tech+CS+%40+Newton+School+of+Technology%2C+Bangalore" alt="Typing SVG"/></a>
+  </p>
+
+  <p align="center">
+    <a href="https://www.linkedin.com/in/shivansh-goel-667193380/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+    <a href="mailto:singaser78@gmail.com"><img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"/></a>
+    <a href="https://github.com/ShivanshhhG"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+    <img src="https://komarev.com/ghpvc/?username=ShivanshhhG&label=Views&color=7AA2F7&style=for-the-badge&labelColor=1A1B26" alt="Profile Views"/>
+  </p>
+
+  <p align="center">
+    <!-- stats-badges:start -->
+    <img src="https://img.shields.io/badge/2026_Public_Commits-147-E0AF68?style=for-the-badge&logo=git&logoColor=1A1B26" alt="147 public commits in 2026"/>
+    <img src="https://img.shields.io/badge/Public_PRs-221-7AA2F7?style=for-the-badge&logo=github&logoColor=white" alt="221 public pull requests"/>
+    <img src="https://img.shields.io/badge/Merged_PRs-84-9ECE6A?style=for-the-badge&logo=git&logoColor=1A1B26" alt="84 merged pull requests"/>
+    <img src="https://img.shields.io/badge/Open_PRs-44-BB9AF7?style=for-the-badge&logo=github&logoColor=white" alt="44 open pull requests"/>
+    <!-- stats-badges:end -->
+  </p>
 </div>
 
-<br/>
+---
 
-## Featured Upstream Work
+## 💻 Terminal
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong><a href="https://github.com/kubernetes-sigs/kueue">kubernetes-sigs/kueue</a></strong><br/>
-      <sub><b>4 merged PRs</b> · Cloud-native job scheduling</sub>
-      <ul>
-        <li><a href="https://github.com/kubernetes-sigs/kueue/pull/20670"><b>#20670</b></a> — Fixed MultiKueue upgrade regression that deleted running remote workloads; <b>backported to <code>release-0.21</code></b> via <a href="https://github.com/kubernetes-sigs/kueue/pull/21442">#21442</a>.</li>
-        <li><a href="https://github.com/kubernetes-sigs/kueue/pull/20546"><b>#20546</b></a> — Consolidated <code>PodUsageReconciler</code> unit tests with table-driven <code>cmp.Diff</code> coverage.</li>
-      </ul>
-    </td>
-    <td width="50%" valign="top">
-      <strong><a href="https://github.com/apache/polaris">apache/polaris</a></strong><br/>
-      <sub><b>3 merged PRs</b> · Open-source lakehouse catalog</sub>
-      <ul>
-        <li><a href="https://github.com/apache/polaris/pull/6276"><b>#6276</b></a> — Fixed federated catalog pagination edge cases in <code>CatalogHandlerUtils</code>.</li>
-        <li><a href="https://github.com/apache/polaris/pull/6285"><b>#6285</b></a> — Implemented <code>Closeable</code> on Spark catalogs for clean resource shutdown.</li>
-      </ul>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong><a href="https://github.com/apache/iceberg">apache/iceberg</a> &amp; <a href="https://github.com/apache/arrow">apache/arrow</a></strong><br/>
-      <sub>Lakehouse tables &amp; columnar C++ internals</sub>
-      <ul>
-        <li>JDBC catalog collation, REST transaction requirement checks, schema updates, and Spark 4.x readers/writers.</li>
-        <li>3 approved C++ Parquet/compute fixes in Arrow (<code>#54574</code>, <code>#54582</code>, <code>#54684</code>).</li>
-      </ul>
-    </td>
-    <td width="50%" valign="top">
-      <strong><a href="https://github.com/kubernetes/kubernetes">kubectl</a> · <a href="https://github.com/apache/airflow">Airflow</a> · <a href="https://github.com/openSUSE/osc">openSUSE osc</a></strong><br/>
-      <sub>Developer tooling &amp; orchestration</sub>
-      <ul>
-        <li><a href="https://github.com/kubernetes/kubernetes/pull/144574"><b>kubernetes#144574</b></a> — Prevent panic on unsortable <code>--sort-by</code> fields in <code>kubectl get</code> (<code>lgtm</code>).</li>
-        <li>Merged work in Apache Airflow, plus active CLI/packaging fixes in <code>openSUSE/osc</code>, Kustomize, and K8s CSI.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="assets/terminal.svg" width="92%" alt="Shivansh Goel developer terminal"/>
+</p>
 
-<br/>
+---
 
-## Engineering Stack
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Languages</strong><br/><br/>
-      <img src="https://img.shields.io/badge/Go-0f172a?style=flat-square&logo=go&logoColor=38bdf8" alt="Go"/>
-      <img src="https://img.shields.io/badge/Python-0f172a?style=flat-square&logo=python&logoColor=facc15" alt="Python"/>
-      <img src="https://img.shields.io/badge/Java-0f172a?style=flat-square&logo=openjdk&logoColor=fb923c" alt="Java"/>
-      <img src="https://img.shields.io/badge/C++-0f172a?style=flat-square&logo=cplusplus&logoColor=60a5fa" alt="C++"/>
-      <img src="https://img.shields.io/badge/JavaScript-0f172a?style=flat-square&logo=javascript&logoColor=facc15" alt="JavaScript"/>
-      <img src="https://img.shields.io/badge/SQL-0f172a?style=flat-square&logo=postgresql&logoColor=818cf8" alt="SQL"/>
-    </td>
-    <td width="50%" valign="top">
-      <strong>Infra, Data &amp; Web</strong><br/><br/>
-      <img src="https://img.shields.io/badge/Kubernetes-0f172a?style=flat-square&logo=kubernetes&logoColor=38bdf8" alt="Kubernetes"/>
-      <img src="https://img.shields.io/badge/Apache_Spark-0f172a?style=flat-square&logo=apachespark&logoColor=fb923c" alt="Apache Spark"/>
-      <img src="https://img.shields.io/badge/Docker-0f172a?style=flat-square&logo=docker&logoColor=38bdf8" alt="Docker"/>
-      <img src="https://img.shields.io/badge/Linux-0f172a?style=flat-square&logo=linux&logoColor=facc15" alt="Linux"/>
-      <img src="https://img.shields.io/badge/React-0f172a?style=flat-square&logo=react&logoColor=38bdf8" alt="React"/>
-      <img src="https://img.shields.io/badge/Node.js-0f172a?style=flat-square&logo=nodedotjs&logoColor=34d399" alt="Node.js"/>
-      <img src="https://img.shields.io/badge/Git-0f172a?style=flat-square&logo=git&logoColor=f87171" alt="Git"/>
-      <img src="https://img.shields.io/badge/GitHub_Actions-0f172a?style=flat-square&logo=githubactions&logoColor=818cf8" alt="GitHub Actions"/>
-    </td>
-  </tr>
-</table>
-
-<br/>
-
-## Contribution Activity
+## 🚀 Open Source Ecosystem
 
 <div align="center">
-  <img src="https://ghchart.rshah.org/34d399/ShivanshhhG" alt="Shivansh's contribution activity graph" width="100%"/>
+  <a href="https://github.com/kubernetes-sigs/kueue"><img src="https://img.shields.io/badge/Kubernetes_Kueue-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Kubernetes Kueue"/></a>
+  <a href="https://github.com/apache/polaris"><img src="https://img.shields.io/badge/Apache_Polaris-5B5FC7?style=for-the-badge&logo=apache&logoColor=white" alt="Apache Polaris"/></a>
+  <a href="https://github.com/apache/iceberg"><img src="https://img.shields.io/badge/Apache_Iceberg-00A6ED?style=for-the-badge&logo=apache&logoColor=white" alt="Apache Iceberg"/></a>
+  <a href="https://github.com/apache/arrow"><img src="https://img.shields.io/badge/Apache_Arrow-D22128?style=for-the-badge&logo=apache&logoColor=white" alt="Apache Arrow"/></a>
+  <br/>
+  <a href="https://github.com/apache/airflow"><img src="https://img.shields.io/badge/Apache_Airflow-017CEE?style=for-the-badge&logo=apacheairflow&logoColor=white" alt="Apache Airflow"/></a>
+  <a href="https://github.com/apache/yunikorn-core"><img src="https://img.shields.io/badge/Apache_YuniKorn-F28C28?style=for-the-badge&logo=apache&logoColor=white" alt="Apache YuniKorn"/></a>
+  <a href="https://github.com/kubernetes/kubernetes"><img src="https://img.shields.io/badge/kubectl-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="kubectl"/></a>
+  <a href="https://github.com/kubernetes-sigs/kustomize"><img src="https://img.shields.io/badge/Kustomize-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Kustomize"/></a>
+  <a href="https://github.com/kubernetes-csi/external-snapshotter"><img src="https://img.shields.io/badge/K8s_CSI-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="K8s CSI"/></a>
+  <a href="https://github.com/openSUSE/osc"><img src="https://img.shields.io/badge/openSUSE_osc-73BA25?style=for-the-badge&logo=opensuse&logoColor=white" alt="openSUSE osc"/></a>
+</div>
+
+<br/>
+
+| Project | Highlights |
+| :--- | :--- |
+| **Kubernetes Kueue** | **4 merged PRs**, incl. [`#20670`](https://github.com/kubernetes-sigs/kueue/pull/20670) (MultiKueue upgrade regression fix, **backported to `release-0.21`** via [`#21442`](https://github.com/kubernetes-sigs/kueue/pull/21442)) & [`#20546`](https://github.com/kubernetes-sigs/kueue/pull/20546) |
+| **Apache Polaris** | **3 merged PRs**, incl. [`#6276`](https://github.com/apache/polaris/pull/6276) (federated catalog pagination) & [`#6285`](https://github.com/apache/polaris/pull/6285) (`Closeable` Spark catalogs) |
+| **Apache Iceberg** | JDBC collation, REST `commitTransaction` validation, schema updates & Spark 4.x readers/writers |
+| **Apache Arrow** | 3 approved C++ Parquet & compute fixes (`#54574`, `#54582`, `#54684`) |
+| **kubectl / Airflow / osc** | [`kubernetes#144574`](https://github.com/kubernetes/kubernetes/pull/144574) (`lgtm`), merged Apache Airflow work, active `openSUSE/osc` CLI fixes |
+
+<details>
+<summary><b>📌 Click to expand more focus areas</b></summary>
+<br/>
+
+- **Kubernetes WG Batch & SIG CLI:** Job scheduling, MultiKueue state sync, Topology-Aware Scheduling (TAS), DRA, and `kubectl` UX/error handling.
+- **Lakehouse & Storage Internals:** REST catalogs, transaction requirements, metadata persistence, Parquet page handling, and Spark 4.x integration.
+- **Full-Stack & Tooling:** Building developer tools, automation workflows, and web apps with Python, Node.js, React, and Docker.
+
+</details>
+
+---
+
+## 🛠️ Tech Stack
+
+<p align="center">
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=go,py,java,cpp,js,html,css,react,nodejs,postgres,kubernetes,docker,linux,git,githubactions&perline=8&theme=dark" alt="Tech Stack Icons"/>
+  </a>
+</p>
+
+---
+
+## 📊 GitHub Analytics
+
+<div align="center">
+  <img src="https://streak-stats.demolab.com/?user=ShivanshhhG&theme=tokyonight&hide_border=true&border_radius=12" alt="GitHub Streak Stats"/>
 </div>
 
 <br/>
 
 <div align="center">
-  <a href="https://www.linkedin.com/in/shivansh-goel-667193380/"><img src="https://img.shields.io/badge/LinkedIn-0f172a?style=for-the-badge&logo=linkedin&logoColor=38bdf8" alt="LinkedIn"/></a>
-  <a href="mailto:singaser78@gmail.com"><img src="https://img.shields.io/badge/Email-0f172a?style=for-the-badge&logo=gmail&logoColor=34d399" alt="Email"/></a>
-  <a href="https://github.com/ShivanshhhG"><img src="https://img.shields.io/badge/GitHub-0f172a?style=for-the-badge&logo=github&logoColor=f8fafc" alt="GitHub"/></a>
-  <img src="https://komarev.com/ghpvc/?username=ShivanshhhG&label=Views&color=818cf8&style=for-the-badge&labelColor=0f172a" alt="Profile Views"/>
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=ShivanshhhG&theme=tokyo-night&hide_border=true&area=true&radius=12" width="96%" alt="Contribution Activity Graph"/>
 </div>
 
-<sub>B.Tech CS @ Newton School of Technology, Bangalore · Stats auto-refresh weekly via GitHub Actions.</sub>
+---
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=110&section=footer" width="100%" alt="Footer wave"/>
+
+<p align="center">
+  <sub>Auto-updated weekly via GitHub Actions · Always open to collaborating on cloud-native &amp; data infra.</sub>
+</p>
