@@ -40,6 +40,14 @@ def fetch_stats() -> dict:
     return data["data"]["user"]
 
 
+def replace_svg_text(svg: str, element_id: str, value: str) -> str:
+    pattern = rf'(<text id="{element_id}"[^>]*>).*?(</text>)'
+    updated, count = re.subn(pattern, rf"\g<1>{value}\g<2>", svg, count=1)
+    if count != 1:
+        raise RuntimeError(f"Could not find SVG text element id={element_id}")
+    return updated
+
+
 def main() -> None:
     user = fetch_stats()
     commits = user["contributionsCollection"]["totalCommitContributions"]
@@ -47,29 +55,17 @@ def main() -> None:
     merged_prs = user["mergedPRs"]["totalCount"]
     open_prs = user["openPRs"]["totalCount"]
 
-    new_block = (
-        "<!-- stats-badges:start -->\n"
-        f'    <img src="https://img.shields.io/badge/{YEAR}_Public_Commits-{commits}-F6C85F?style=for-the-badge&logo=git&logoColor=black" alt="{commits} public commits in {YEAR}"/>\n'
-        f'    <img src="https://img.shields.io/badge/Public_PRs-{total_prs}-00D1FF?style=for-the-badge&logo=github&logoColor=white" alt="{total_prs} public pull requests"/>\n'
-        f'    <img src="https://img.shields.io/badge/Merged_PRs-{merged_prs}-22C55E?style=for-the-badge&logo=git&logoColor=white" alt="{merged_prs} merged pull requests"/>\n'
-        f'    <img src="https://img.shields.io/badge/Open_PRs-{open_prs}-7C3AED?style=for-the-badge&logo=github&logoColor=white" alt="{open_prs} open pull requests"/>\n'
-        "    <!-- stats-badges:end -->"
-    )
+    svg_path = Path("assets/impact.svg")
+    svg = svg_path.read_text(encoding="utf-8")
+    updated = re.sub(r"\d{4} PUBLIC COMMITS", f"{YEAR} PUBLIC COMMITS", svg, count=1)
+    updated = replace_svg_text(updated, "stat-commits", str(commits))
+    updated = replace_svg_text(updated, "stat-total-prs", str(total_prs))
+    updated = replace_svg_text(updated, "stat-merged-prs", str(merged_prs))
+    updated = replace_svg_text(updated, "stat-open-prs", str(open_prs))
 
-    readme_path = Path("README.md")
-    text = readme_path.read_text(encoding="utf-8")
-    updated, count = re.subn(
-        r"<!-- stats-badges:start -->.*?<!-- stats-badges:end -->",
-        new_block,
-        text,
-        flags=re.DOTALL,
-    )
-    if count != 1:
-        raise RuntimeError("Could not find unique stats-badges markers in README.md")
-
-    if updated != text:
-        readme_path.write_text(updated, encoding="utf-8")
-        print(f"Updated stats: commits={commits}, total_prs={total_prs}, merged={merged_prs}, open={open_prs}")
+    if updated != svg:
+        svg_path.write_text(updated, encoding="utf-8")
+        print(f"Updated impact.svg: commits={commits}, total_prs={total_prs}, merged={merged_prs}, open={open_prs}")
     else:
         print("Stats unchanged.")
 

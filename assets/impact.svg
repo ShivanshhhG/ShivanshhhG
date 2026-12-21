@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 112" width="920" height="112" role="img" aria-label="Open source contribution metrics">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Card 1: 2026 Public Commits -->
+  <g transform="translate(0, 4)">
+    <rect x="0" y="0" width="218" height="104" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="0" y="0" width="218" height="3" rx="1.5" fill="#f59e0b"/>
+    <text x="20" y="34" class="mono" font-size="11" fill="#94a3b8" letter-spacing="0.6">2026 PUBLIC COMMITS</text>
+    <text id="stat-commits" x="20" y="76" class="sans" font-size="36" font-weight="800" fill="#f8fafc">147</text>
+    <text x="20" y="94" class="mono" font-size="10.5" fill="#64748b">contributions this year</text>
+  </g>
+
+  <!-- Card 2: Public PRs -->
+  <g transform="translate(234, 4)">
+    <rect x="0" y="0" width="218" height="104" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="0" y="0" width="218" height="3" rx="1.5" fill="#38bdf8"/>
+    <text x="20" y="34" class="mono" font-size="11" fill="#94a3b8" letter-spacing="0.6">PUBLIC PULL REQUESTS</text>
+    <text id="stat-total-prs" x="20" y="76" class="sans" font-size="36" font-weight="800" fill="#f8fafc">221</text>
+    <text x="20" y="94" class="mono" font-size="10.5" fill="#64748b">authored across GitHub</text>
+  </g>
+
+  <!-- Card 3: Merged PRs -->
+  <g transform="translate(468, 4)">
+    <rect x="0" y="0" width="218" height="104" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="0" y="0" width="218" height="3" rx="1.5" fill="#34d399"/>
+    <text x="20" y="34" class="mono" font-size="11" fill="#94a3b8" letter-spacing="0.6">MERGED PRs</text>
+    <text id="stat-merged-prs" x="20" y="76" class="sans" font-size="36" font-weight="800" fill="#34d399">84</text>
+    <text x="20" y="94" class="mono" font-size="10.5" fill="#64748b">landed upstream</text>
+  </g>
+
+  <!-- Card 4: Open PRs -->
+  <g transform="translate(702, 4)">
+    <rect x="0" y="0" width="218" height="104" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="0" y="0" width="218" height="3" rx="1.5" fill="#818cf8"/>
+    <text x="20" y="34" class="mono" font-size="11" fill="#94a3b8" letter-spacing="0.6">OPEN PRs</text>
+    <text id="stat-open-prs" x="20" y="76" class="sans" font-size="36" font-weight="800" fill="#f8fafc">44</text>
+    <text x="20" y="94" class="mono" font-size="10.5" fill="#64748b">in active review</text>
+  </g>
+</svg>
