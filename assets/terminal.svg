@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="880" height="330" role="img" aria-label="Shivansh Goel developer terminal">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380" role="img" aria-label="Shivansh Goel developer terminal">
   <defs>
     <linearGradient id="frame" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#7aa2f7"/>
@@ -20,8 +20,8 @@
     </style>
   </defs>
 
-  <rect x="2" y="2" width="876" height="326" rx="14" fill="url(#frame)"/>
-  <rect x="4" y="4" width="872" height="322" rx="12" fill="#1a1b26"/>
+  <rect x="2" y="2" width="876" height="376" rx="14" fill="url(#frame)"/>
+  <rect x="4" y="4" width="872" height="372" rx="12" fill="#1a1b26"/>
   <path d="M4,16 Q4,4 16,4 L864,4 Q876,4 876,16 L876,38 L4,38 Z" fill="#16161e"/>
   <line x1="4" y1="38" x2="876" y2="38" stroke="#292e42" stroke-width="1"/>
 
@@ -45,6 +45,8 @@
     <text x="0" y="232" class="mono"><tspan class="tag">polaris#6276</tspan>  <tspan class="val">Fix federated catalog pagination edge cases</tspan></text>
     <text x="0" y="254" class="mono"><tspan class="tag">polaris#6285</tspan>  <tspan class="val">Implement Closeable on Spark catalogs</tspan></text>
   </g>
-  <rect x="28" y="300" width="8" height="15" rx="1" class="cursor"/>
-  <text x="44" y="312" class="mono dim">always shipping in cloud-native &amp; data infra</text>
+
+  <line x1="28" y1="336" x2="852" y2="336" stroke="#292e42" stroke-width="1"/>
+  <rect x="28" y="348" width="8" height="15" rx="1" class="cursor"/>
+  <text x="44" y="360" class="mono dim">always shipping in cloud-native &amp; data infra</text>
 </svg>

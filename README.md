@@ -35,17 +35,17 @@
 ## 🚀 Open Source Ecosystem
 
 <div align="center">
-  <a href="https://github.com/kubernetes-sigs/kueue"><img src="https://img.shields.io/badge/Kubernetes_Kueue-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Kubernetes Kueue"/></a>
-  <a href="https://github.com/apache/polaris"><img src="https://img.shields.io/badge/Apache_Polaris-5B5FC7?style=for-the-badge&logo=apache&logoColor=white" alt="Apache Polaris"/></a>
-  <a href="https://github.com/apache/iceberg"><img src="https://img.shields.io/badge/Apache_Iceberg-00A6ED?style=for-the-badge&logo=apache&logoColor=white" alt="Apache Iceberg"/></a>
-  <a href="https://github.com/apache/arrow"><img src="https://img.shields.io/badge/Apache_Arrow-D22128?style=for-the-badge&logo=apache&logoColor=white" alt="Apache Arrow"/></a>
+  <a href="https://github.com/kubernetes-sigs/kueue"><img src="https://img.shields.io/badge/Kubernetes_Kueue-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="Kubernetes Kueue"/></a>
+  <a href="https://github.com/apache/polaris"><img src="https://img.shields.io/badge/Apache_Polaris-5B5FC7?style=flat-square&logo=apache&logoColor=white" alt="Apache Polaris"/></a>
+  <a href="https://github.com/apache/iceberg"><img src="https://img.shields.io/badge/Apache_Iceberg-00A6ED?style=flat-square&logo=apache&logoColor=white" alt="Apache Iceberg"/></a>
+  <a href="https://github.com/apache/arrow"><img src="https://img.shields.io/badge/Apache_Arrow-D22128?style=flat-square&logo=apache&logoColor=white" alt="Apache Arrow"/></a>
+  <a href="https://github.com/apache/airflow"><img src="https://img.shields.io/badge/Apache_Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white" alt="Apache Airflow"/></a>
   <br/>
-  <a href="https://github.com/apache/airflow"><img src="https://img.shields.io/badge/Apache_Airflow-017CEE?style=for-the-badge&logo=apacheairflow&logoColor=white" alt="Apache Airflow"/></a>
-  <a href="https://github.com/apache/yunikorn-core"><img src="https://img.shields.io/badge/Apache_YuniKorn-F28C28?style=for-the-badge&logo=apache&logoColor=white" alt="Apache YuniKorn"/></a>
-  <a href="https://github.com/kubernetes/kubernetes"><img src="https://img.shields.io/badge/kubectl-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="kubectl"/></a>
-  <a href="https://github.com/kubernetes-sigs/kustomize"><img src="https://img.shields.io/badge/Kustomize-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Kustomize"/></a>
-  <a href="https://github.com/kubernetes-csi/external-snapshotter"><img src="https://img.shields.io/badge/K8s_CSI-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="K8s CSI"/></a>
-  <a href="https://github.com/openSUSE/osc"><img src="https://img.shields.io/badge/openSUSE_osc-73BA25?style=for-the-badge&logo=opensuse&logoColor=white" alt="openSUSE osc"/></a>
+  <a href="https://github.com/apache/yunikorn-core"><img src="https://img.shields.io/badge/Apache_YuniKorn-F28C28?style=flat-square&logo=apache&logoColor=white" alt="Apache YuniKorn"/></a>
+  <a href="https://github.com/kubernetes/kubernetes"><img src="https://img.shields.io/badge/kubectl-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="kubectl"/></a>
+  <a href="https://github.com/kubernetes-sigs/kustomize"><img src="https://img.shields.io/badge/Kustomize-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="Kustomize"/></a>
+  <a href="https://github.com/kubernetes-csi/external-snapshotter"><img src="https://img.shields.io/badge/K8s_CSI-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="K8s CSI"/></a>
+  <a href="https://github.com/openSUSE/osc"><img src="https://img.shields.io/badge/openSUSE_osc-73BA25?style=flat-square&logo=opensuse&logoColor=white" alt="openSUSE osc"/></a>
 </div>
 
 <br/>
@@ -89,7 +89,7 @@
 <br/>
 
 <div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=ShivanshhhG&theme=tokyo-night&hide_border=true&area=true&radius=12" width="96%" alt="Contribution Activity Graph"/>
+  <img src="https://ghchart.rshah.org/7aa2f7/ShivanshhhG" width="96%" alt="Contribution Activity Graph"/>
 </div>
 
 ---
