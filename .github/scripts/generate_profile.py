@@ -197,7 +197,7 @@ def write_hero(merged_total: int) -> None:
   <g transform="translate(46, 38)">
     <rect x="0" y="0" width="212" height="24" rx="12" fill="{SURFACE}" stroke="{BORDER}"/>
     <circle cx="13" cy="12" r="3.6" fill="{EMERALD}" class="blink"/>
-    <text x="24" y="16" class="mono" font-size="10.2" fill="#cbd5e1" letter-spacing="0.4">{merged_total} MERGED PRs UPSTREAM</text>
+    <text x="24" y="16" class="mono" font-size="10.2" fill="#cbd5e1" letter-spacing="0.4">{merged_total} TOTAL MERGED PRs</text>
 
     <text x="0" y="92" class="serif" font-size="68" font-weight="400" fill="{TEXT}" letter-spacing="-0.5">Shivansh <tspan font-style="italic" fill="{CYAN}">Goel</tspan></text>
     <text x="0" y="128" class="serif" font-size="25" font-style="italic" fill="{MUTED}">Cloud-native scheduling, lakehouse catalogs</text>

@@ -1,51 +1,62 @@
-<img src="assets/hero.svg" width="100%" alt="Shivansh Goel — Cloud-Native and Data Infra with animated OSS cluster topology"/>
+<img src="assets/hero.svg" width="100%" alt="Shivansh Goel · Cloud infrastructure and developer tools · Go, Python, Java and C++">
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/shivansh-goel-667193380/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="mailto:singaser78@gmail.com"><img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"/></a>
-  <a href="https://github.com/ShivanshhhG"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
-  <img src="https://komarev.com/ghpvc/?username=ShivanshhhG&label=Views&color=22d3ee&style=for-the-badge&labelColor=0a0e14" alt="Profile Views"/>
+  <strong>Open to software engineering internships</strong> &nbsp; · &nbsp;
+  <a href="mailto:singaser78@gmail.com">Email me</a> &nbsp; · &nbsp;
+  <a href="https://www.linkedin.com/in/shivansh-goel-667193380/">LinkedIn</a> &nbsp; · &nbsp;
+  <a href="https://github.com/search?q=is%3Apr+author%3AShivanshhhG+is%3Amerged&amp;type=pullrequests">Merged PRs</a>
 </p>
 
-**Open-source contributor** and second-year B.Tech CS student at Newton School of Technology, Bengaluru (2025–2029).
+I’m **Shivansh**, a computer science student at Newton School of Technology in Bengaluru (B.Tech, 2025–2029). I contribute to Kubernetes and Apache projects. I like tracking down bugs that fail quietly, especially when the output looks correct at first glance.
 
-- **Open source:** **85+ merged pull requests** across cloud-native, lakehouse, and developer tooling ecosystems
-- **Focus:** Kubernetes, Apache data infrastructure, and openSUSE developer tooling
-- **Open to:** software engineering internships — reach me at [singaser78@gmail.com](mailto:singaser78@gmail.com)
+## Selected contributions
 
-### Open Source Ecosystem
+| Project | What I changed |
+| --- | --- |
+| [Apache Arrow](https://github.com/apache/arrow/pull/54582) | Fixed a C++ Parquet reader that stopped at an empty page and silently skipped the remaining rows in a row group. |
+| [Kubernetes Kueue](https://github.com/kubernetes-sigs/kueue/pull/20670) | Prevented MultiKueue from deleting running workloads when an upgrade moved a setting from an annotation into the workload spec. |
+| [Apache Polaris](https://github.com/apache/polaris/pull/6276) | Fixed pagination in federated catalogs so invalid requests return a clear error and zero-sized pages end the listing. |
+| [TamboUI](https://github.com/tamboui/tamboui/pull/592) | Added Kitty keyboard protocol support so terminal apps can tell Tab and Ctrl+I apart. |
 
-<div align="center">
-  <a href="https://github.com/kubernetes-sigs/kueue"><img src="https://img.shields.io/badge/Kubernetes_Kueue-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="Kubernetes Kueue"/></a>
-  <a href="https://github.com/apache/polaris"><img src="https://img.shields.io/badge/Apache_Polaris-5B5FC7?style=flat-square&logo=apache&logoColor=white" alt="Apache Polaris"/></a>
-  <a href="https://github.com/apache/iceberg"><img src="https://img.shields.io/badge/Apache_Iceberg-00A6ED?style=flat-square&logo=apache&logoColor=white" alt="Apache Iceberg"/></a>
-  <a href="https://github.com/apache/arrow"><img src="https://img.shields.io/badge/Apache_Arrow-D22128?style=flat-square&logo=apache&logoColor=white" alt="Apache Arrow"/></a>
-  <a href="https://github.com/apache/airflow"><img src="https://img.shields.io/badge/Apache_Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white" alt="Apache Airflow"/></a>
-  <br/>
-  <a href="https://github.com/apache/yunikorn-core"><img src="https://img.shields.io/badge/Apache_YuniKorn-F28C28?style=flat-square&logo=apache&logoColor=white" alt="Apache YuniKorn"/></a>
-  <a href="https://github.com/kubernetes/kubernetes"><img src="https://img.shields.io/badge/kubectl-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="kubectl"/></a>
-  <a href="https://github.com/kubernetes-sigs/kustomize"><img src="https://img.shields.io/badge/Kustomize-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="Kustomize"/></a>
-  <a href="https://github.com/kubernetes-csi/external-snapshotter"><img src="https://img.shields.io/badge/K8s_CSI-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="K8s CSI"/></a>
-  <a href="https://github.com/openSUSE/osc"><img src="https://img.shields.io/badge/openSUSE_osc-73BA25?style=flat-square&logo=opensuse&logoColor=white" alt="openSUSE osc"/></a>
-</div>
+## Inside the Arrow fix
 
-### Tech Stack
+<img src="assets/parquet.svg" width="100%" alt="Before the fix, reading stopped at an empty page. After the fix, the reader skips it and reads the next page.">
 
-<p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=go,py,java,cpp,js,html,css,react,nodejs,postgres,kubernetes,docker,linux,git,githubactions&perline=8&theme=dark" alt="Tech Stack Icons"/>
-  </a>
-</p>
+<details>
+<summary><strong>Why did the writer produce an empty page?</strong></summary>
 
-### The record
+Some encoders can report a nonzero size even when they have no buffered values. With a small page limit, that estimate could trigger a write. The reader then treated the empty page as the end of the data.
 
-<img src="assets/telemetry.svg" width="100%" alt="GitHub contribution telemetry, total merged PRs, streaks, and 52-week heatmap"/>
+I fixed both sides. The writer now checks for buffered values before writing a page. The reader skips empty pages so it can still read files produced by older writers.
+
+[Read the discussion](https://github.com/apache/arrow/pull/54582) · [Review the C++ changes](https://github.com/apache/arrow/pull/54582/files)
+
+</details>
+
+## Explore my work
+
+[Cloud scheduling](https://github.com/kubernetes-sigs/kueue/pulls?q=is%3Apr+author%3AShivanshhhG) · [Apache projects](https://github.com/search?q=org%3Aapache+author%3AShivanshhhG+is%3Apr&type=pullrequests) · [Developer tools](https://github.com/tamboui/tamboui/pulls?q=is%3Apr+author%3AShivanshhhG) · [Open pull requests](https://github.com/search?q=author%3AShivanshhhG+is%3Apr+is%3Aopen&type=pullrequests)
+
+<details>
+<summary><strong>Languages, tools and personal projects</strong></summary>
+
+- **Systems and data** — Go, C++, Java, Python, PostgreSQL
+- **Infrastructure** — Kubernetes, Docker, Linux, GitHub Actions
+- **Web** — JavaScript, React, Node.js, HTML, CSS
+
+Try [UNDERRUN](https://mini-boto.vercel.app) or the [QR code generator](https://qr-code-generator-gamma-bay.vercel.app). Browse the source for [UNDERRUN (MINI-BOTO)](https://github.com/ShivanshhhG/MINI-BOTO) and [QR Code Generator](https://github.com/ShivanshhhG/QR-Code-Generator).
+
+</details>
+
+## GitHub activity
+
+<img src="assets/telemetry.svg" width="100%" alt="Contributions over the past year, total merged pull requests and contribution streaks">
 
 <table>
   <tr>
-    <td width="52%"><img src="assets/pulse.svg" width="100%" alt="12-month contribution velocity chart"/></td>
-    <td width="48%"><img src="assets/languages.svg" width="100%" alt="Top languages donut chart"/></td>
+    <td width="52%"><img src="assets/pulse.svg" width="100%" alt="Monthly contributions"></td>
+    <td width="48%"><img src="assets/languages.svg" width="100%" alt="Languages in my own non-fork repositories"></td>
   </tr>
 </table>
 
-<sub>Generated natively from public GitHub GraphQL data by <a href=".github/scripts/generate_profile.py">generate_profile.py</a> with embedded Instrument Serif &amp; JetBrains Mono fonts — refreshed nightly.</sub>
+<sub>Updated nightly by <a href="https://github.com/ShivanshhhG/ShivanshhhG/actions/workflows/update-stats.yml">GitHub Actions</a> · <a href=".github/scripts/generate_profile.py">How the charts work</a></sub>
