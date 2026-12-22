@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="100" viewBox="0 0 300 100">
+<title>GitHub</title>
+<defs>
+ <clipPath id="frame"><rect x="1" y="1" width="298" height="98" rx="17"/></clipPath>
+ <linearGradient id="sky" x2=".9" y2=".5"><stop stop-color="#281d50"/><stop offset="1" stop-color="#0a1023"/></linearGradient>
+ <linearGradient id="silk"><stop stop-color="#9769ff"/><stop offset=".6" stop-color="#ecd3ff"/><stop offset="1" stop-color="#9769ff"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#9769ff" stop-opacity=".6"/><stop offset="1" stop-color="#9769ff" stop-opacity="0"/></radialGradient>
+ <style>@media(prefers-reduced-motion:no-preference){
+ .wave{animation:tide 5s ease-in-out -4s infinite alternate}
+ @keyframes tide{from{transform:translateY(-4px)}to{transform:translateY(6px)}}
+ .star{animation:glint 3s ease-in-out -2s infinite alternate}
+ @keyframes glint{from{opacity:.25}to{opacity:1}}
+ }</style>
+</defs>
+<g clip-path="url(#frame)">
+ <rect width="300" height="100" fill="url(#sky)"/>
+ <circle cx="49" cy="46" r="71" fill="url(#halo)"/>
+ <g fill="white" opacity=".4"><circle cx="151" cy="64" r="1"/><circle cx="157" cy="69" r="0.65"/><circle cx="266" cy="38" r="0.65"/><circle cx="233" cy="86" r="0.65"/><circle cx="185" cy="40" r="0.65"/><circle cx="235" cy="66" r="1"/><circle cx="252" cy="15" r="1"/><circle cx="283" cy="51" r="1"/><circle cx="214" cy="26" r="1"/><circle cx="219" cy="77" r="0.45"/><circle cx="163" cy="7" r="1"/><circle cx="174" cy="88" r="0.65"/><circle cx="44" cy="55" r="1"/><circle cx="198" cy="41" r="1"/><circle cx="102" cy="35" r="0.45"/><circle cx="164" cy="17" r="1"/><circle cx="34" cy="33" r="1"/><circle cx="44" cy="58" r="0.45"/><circle cx="231" cy="80" r="0.45"/><circle cx="207" cy="30" r="0.65"/><circle cx="104" cy="71" r="1"/><circle cx="174" cy="11" r="1"/><circle cx="32" cy="9" r="1"/><circle cx="194" cy="55" r="0.65"/><circle cx="94" cy="25" r="0.45"/><circle cx="183" cy="26" r="0.45"/><circle cx="281" cy="70" r="0.65"/><circle cx="52" cy="55" r="0.65"/><circle cx="185" cy="12" r="0.45"/><circle cx="234" cy="65" r="1"/><circle cx="238" cy="61" r="1"/><circle cx="96" cy="50" r="0.65"/><circle cx="182" cy="76" r="1"/><circle cx="241" cy="54" r="0.45"/><circle cx="56" cy="60" r="1"/><circle cx="85" cy="10" r="0.45"/><circle cx="104" cy="77" r="0.65"/><circle cx="191" cy="76" r="0.65"/><circle cx="32" cy="82" r="0.45"/><circle cx="91" cy="44" r="0.45"/></g>
+ <g class="wave" fill="none" stroke="url(#silk)" stroke-width=".8" opacity=".55"><path d="M-5 91 C81 38,184 148,305 45"/><path d="M-5 93 C81 42,184 146,305 49"/><path d="M-5 95 C81 46,184 144,305 53"/><path d="M-5 97 C81 50,184 142,305 57"/><path d="M-5 99 C81 54,184 140,305 61"/><path d="M-5 101 C81 58,184 138,305 65"/><path d="M-5 103 C81 62,184 136,305 69"/><path d="M-5 105 C81 66,184 134,305 73"/><path d="M-5 107 C81 70,184 132,305 77"/><path d="M-5 109 C81 74,184 130,305 81"/><path d="M-5 111 C81 78,184 128,305 85"/><path d="M-5 113 C81 82,184 126,305 89"/><path d="M-5 115 C81 86,184 124,305 93"/><path d="M-5 117 C81 90,184 122,305 97"/><path d="M-5 119 C81 94,184 120,305 101"/></g>
+ <g transform="translate(48 45)">
+  <circle r="29" fill="#281d50" stroke="#ecd3ff" stroke-opacity=".65"/>
+  <path fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M-9-9l-9 9 9 9M9-9l9 9-9 9M4-14l-8 28"/>
+ </g>
+ <path class="star" fill="white" d="M68 10q0 11 10 11-10 0-10 11 0-11-10-11 10 0 10-11"/>
+ <text x="94" y="56" fill="white" font-family="Arial,sans-serif" font-size="32" font-weight="700" letter-spacing="-.9">GitHub</text>
+ <path d="M257 50l16-16m-15 0h15v15" stroke="#ecd3ff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7"/>
+</g>
+<rect x="1" y="1" width="298" height="98" rx="17" stroke="url(#silk)" stroke-opacity=".56" fill="none"/>
+</svg>
