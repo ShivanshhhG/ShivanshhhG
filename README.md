@@ -1,9 +1,9 @@
-<img src="assets/hero.svg" width="100%" alt="Shivansh Goel · Full-stack developer and open-source contributor in Bengaluru. Tower heights show weekly GitHub contributions.">
+<img src="assets/hero.svg" width="100%" alt="Shivansh Goel · Full-stack developer and open-source contributor in Bengaluru. Animated ASCII avatar. Tower heights show weekly GitHub contributions.">
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/shivansh-goel-667193380/"><img src="assets/linkedin.svg" width="32%" alt="Connect on LinkedIn"></a>
-  <a href="mailto:singaser78@gmail.com"><img src="assets/email.svg" width="32%" alt="Email singaser78@gmail.com"></a>
-  <a href="https://github.com/ShivanshhhG?tab=repositories"><img src="assets/github.svg" width="32%" alt="Browse GitHub repositories"></a>
+  <a href="https://www.linkedin.com/in/shivansh-goel-667193380/"><img src="assets/linkedin.svg" width="102" alt="Connect on LinkedIn"></a>
+  <a href="mailto:singaser78@gmail.com"><img src="assets/email.svg" width="102" alt="Email singaser78@gmail.com"></a>
+  <a href="https://github.com/ShivanshhhG?tab=repositories"><img src="assets/github.svg" width="102" alt="Browse GitHub repositories"></a>
 </p>
 
 I’m a **B.Tech Computer Science student** at Newton School of Technology, Bengaluru (2025–2029).

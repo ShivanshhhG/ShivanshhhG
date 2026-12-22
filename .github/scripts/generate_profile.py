@@ -171,17 +171,22 @@ def write_hero(data: dict) -> None:
     peak = max([1] + totals)
     towers = []
     for i, total in enumerate(totals):
-        x = 444 + i * 9
+        x = 569 + i * 6.65
         h = 6 + round(132 * math.sqrt(total / peak))
-        windows = "".join(f'M{x+2} {211-j}h4' for j in range(0, h-5, 5) if rng.random() < .63)
+        windows = "".join(f'M{x+1} {211-j}h3' for j in range(0, h-5, 5) if rng.random() < .63)
         color = rng.choice(["#67e8f9", "#c4b5fd", "#ffdfac"])
         towers.append(f'<g><title>Week of {weeks[i]["contributionDays"][0]["date"]} · {total} contributions</title>'
-                      f'<rect x="{x}" y="{216-h}" width="8" height="{h}" fill="#0b1429"/>'
+                      f'<rect x="{x}" y="{216-h}" width="6" height="{h}" fill="#0b1429"/>'
                       f'<path d="{windows}" stroke="{color}" stroke-width="2" opacity=".8"/></g>')
     stars = "".join(f'<circle cx="{rng.randrange(425,913)}" cy="{rng.randrange(10,156)}" r="{rng.choice([.6,1,1.4])}"/>' for _ in range(74))
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="920" height="260" viewBox="0 0 920 260">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="920" height="330" viewBox="0 0 920 330">
     <defs>
       <style>{embedded_fonts_css()}
+      @media(prefers-reduced-motion:no-preference){{
+        .print{{animation:print 1.6s steps(55) both}}
+        @keyframes print{{from{{clip-path:inset(0 0 100% 0)}}to{{clip-path:inset(0)}}}}
+        .cursor{{animation:shine 1.2s infinite alternate}}
+      }}
       @media(prefers-reduced-motion:no-preference){{
         .stars{{animation:shine 4s ease-in-out infinite alternate}}
         @keyframes shine{{from{{opacity:.35}}to{{opacity:1}}}}
@@ -189,26 +194,57 @@ def write_hero(data: dict) -> None:
         @keyframes shoot{{0%{{transform:translate(60px,-30px);opacity:0}}10%{{opacity:1}}28%,100%{{transform:translate(-145px,72px);opacity:0}}}}
       }}</style>
       <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101632"/><stop offset=".68" stop-color="#725395"/><stop offset="1" stop-color="#ff997a"/></linearGradient>
-      <linearGradient id="shade"><stop offset=".37" stop-color="#090f1c"/><stop offset=".72" stop-color="#090f1c" stop-opacity="0"/></linearGradient>
+      <linearGradient id="shade"><stop offset=".54" stop-color="#090f1c"/><stop offset=".78" stop-color="#090f1c" stop-opacity="0"/></linearGradient>
       <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffefbb"/><stop offset="1" stop-color="#ff778c"/></linearGradient>
-      <clipPath id="frame"><rect width="920" height="260" rx="18"/></clipPath>
+      <linearGradient id="ink" x1="0" y1="0" x2=".85" y2=".85">
+        <stop stop-color="#fff"/><stop offset=".28" stop-color="#96f5ff"/><stop offset=".68" stop-color="#a59aff"/><stop offset="1" stop-color="#fba9be"/>
+      </linearGradient>
+      <pattern id="code" width="60" height="25" patternUnits="userSpaceOnUse">
+        <g font-family="monospace" font-weight="bold" font-size="5.4" fill="white">
+          <text y="5">+@#.*:%#@$*+=:7%#*</text><text y="10">:x=+#*%#+-:/@%#./+</text>
+          <text y="15">=#*+*#@%.*@*:%.=+#</text><text y="20">#x.:=*%#/.+#*@#/+:*</text>
+          <text y="25">#@%#x*+/.+=*%.#@++</text>
+        </g>
+      </pattern>
+      <mask id="ascii"><rect width="300" height="330" fill="url(#code)"/></mask>
+      <path id="hair" d="M53 129Q46 115 55 94L41 109Q41 96 59 76L43 82Q63 66 68 54L55 53Q81 50 88 35L83 23L96 32Q123 15 146 32L164 20L157 32Q186 34 191 57L202 53L196 65Q210 79 201 97L213 91Q211 105 196 113L202 121L185 117L193 132L178 126L182 142L153 164L109 186L94 172L88 171L86 166L78 164L79 154L66 154L71 137L67 123L60 144L57 126L53 136Z"/>
+      <path id="hood" d="M35 330L54 263Q55 241 89 221L72 224L109 202L97 203Q106 171 179 138Q227 115 232 135L244 168Q267 179 254 203L236 217Q264 235 279 330Z"/>
+      <clipPath id="frame"><rect width="920" height="330" rx="18"/></clipPath>
     </defs>
     <g clip-path="url(#frame)">
-      <rect width="920" height="260" fill="#090f1c"/>
+      <rect width="920" height="330" fill="#090f1c"/>
+      <g transform="scale(1 1.32)">
       <rect width="920" height="216" fill="url(#sky)"/>
       <g class="stars" fill="white">{stars}</g>
       <path class="meteor" d="M610 57l52 -26 -48 27z" fill="#defaff"/>
-      <circle cx="736" cy="126" r="76" fill="url(#sun)"/>
+      <ellipse cx="757" cy="126" rx="85" ry="64" fill="url(#sun)"/>
       <path d="M410 176L556 108l51 27 59 -26 79 48 97 -53 78 39V216H410Z" fill="#574578"/>
       <path d="M420 152L594 178l119 -45 76 39 131 -39V216H420Z" fill="#302d59"/>
       <rect width="920" height="216" fill="url(#shade)"/>
       {''.join(towers)}
-      <g font-family="{MONO}" font-size="13" letter-spacing="1.4">
-        <text x="38" y="47" fill="#7dd3fc">@ShivanshhhG</text>
-        <text x="38" y="130" font-family="{SERIF}" font-size="81" letter-spacing="-1" fill="#fff">Shivansh <tspan font-style="italic" fill="#9cecf2">Goel</tspan></text>
-        <text x="40" y="173" font-family="Arial,sans-serif" font-size="21" letter-spacing=".3" fill="#d5dcee">Full-stack developer · Open source</text>
-        <text x="40" y="241" fill="#a9bada">BENGALURU, IN</text>
-        <text x="896" y="241" text-anchor="end" fill="#b8cfec" font-size="11">52 WEEKS · ONE TOWER PER WEEK</text>
+      </g>
+      <g class="print">
+        <g fill="#101834"><use href="#hair"/><use href="#hood"/></g>
+        <g mask="url(#ascii)" fill="url(#ink)">
+          <use href="#hair"/><use href="#hood"/>
+          <g fill="#080d1d" opacity=".78">
+            <path d="M64 102Q87 39 154 48L132 64L173 54L154 74L191 62L177 91L195 86L171 101L175 123L123 166L145 117L120 146L122 99L98 136L96 98L75 129L81 88Z"/>
+            <path d="M66 327L82 267L132 222L95 237L166 191L122 198L198 155L222 144L224 168L178 180L237 179L205 190L246 195L211 218L255 329Z"/>
+          </g>
+          <path fill="#0a1124" d="M74 132L97 122L86 137L103 132L83 143Z"/>
+        </g>
+        <path d="M65 153L79 154L78 164L86 166L88 171L94 172L109 186M97 203Q106 171 179 138Q227 115 232 135M53 265Q55 241 89 221" stroke="#baf4ff" stroke-width="1" fill="none"/>
+        <path d="M134 258l-18 13 18 13m32-26 18 13-18 13m-10-37-13 47" fill="none" stroke="#c2faff" stroke-width="4" stroke-linejoin="round"/>
+      </g>
+      <g font-family="{MONO}" font-size="12" letter-spacing="1.2">
+        <circle class="cursor" cx="288" cy="52" r="4" fill="#7affca"/>
+        <text x="302" y="56" fill="#acf5e6">FULL-STACK · OPEN SOURCE</text>
+        <g font-family="{SERIF}" font-size="100" letter-spacing="-2">
+          <text x="279" y="152" fill="white">Shivansh</text>
+          <text x="282" y="240" font-style="italic" fill="url(#ink)">Goel</text>
+        </g>
+        <text x="285" y="307" fill="#b3c8de">@ShivanshhhG · BENGALURU</text>
+        <text x="901" y="307" text-anchor="end" fill="#b8cfec" font-size="11">52 WEEKS · ONE TOWER PER WEEK</text>
       </g>
     </g></svg>"""
     (ASSETS / "hero.svg").write_text(svg, encoding="utf-8")
