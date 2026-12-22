@@ -424,37 +424,179 @@ def write_ecosystem_bars(data: dict) -> None:
     (ASSETS / "ecosystem.svg").write_text(svg, encoding="utf-8")
 
 
+def write_pipeline() -> None:
+    """Full-width animated git-graph / release-pipeline SVG replacing generic 2x2 cards."""
+    entries = [
+        {
+            "y": 92,
+            "lane_x": 84,
+            "color": "#326ce5",
+            "tag": "BACKPORT v0.21",
+            "tag_color": "#60a5fa",
+            "ref": "kubernetes-sigs/kueue#20670",
+            "title": "Stop MultiKueue from deleting running remote workloads during v0.21 upgrade",
+            "meta": "cherry-picked to release-0.21 via #21442  ·  +111 / -0",
+            "status": "MERGED",
+            "status_color": EMERALD,
+            "merged": True,
+        },
+        {
+            "y": 168,
+            "lane_x": 84,
+            "color": "#326ce5",
+            "tag": "REFACTOR",
+            "tag_color": "#60a5fa",
+            "ref": "kubernetes-sigs/kueue#20546",
+            "title": "Consolidate PodUsageReconciler unit tests with table-driven cmp.Diff coverage",
+            "meta": "17 cases × 2 feature-gate states  ·  WG Batch / TAS",
+            "status": "MERGED",
+            "status_color": EMERALD,
+            "merged": True,
+        },
+        {
+            "y": 244,
+            "lane_x": 116,
+            "color": INDIGO,
+            "tag": "PAGINATION",
+            "tag_color": INDIGO,
+            "ref": "apache/polaris#6276",
+            "title": "Fix federated catalog pagination edge cases in CatalogHandlerUtils",
+            "meta": "negative token & overflow handling  ·  Apache Polaris",
+            "status": "MERGED",
+            "status_color": EMERALD,
+            "merged": True,
+        },
+        {
+            "y": 320,
+            "lane_x": 116,
+            "color": INDIGO,
+            "tag": "SPARK PLUGIN",
+            "tag_color": INDIGO,
+            "ref": "apache/polaris#6285",
+            "title": "Implement Closeable on PolarisSparkCatalog and BasePolarisSparkCatalog",
+            "meta": "clean resource shutdown on Spark catalog close",
+            "status": "MERGED",
+            "status_color": EMERALD,
+            "merged": True,
+        },
+        {
+            "y": 396,
+            "lane_x": 148,
+            "color": CYAN,
+            "tag": "LAKEHOUSE & C++",
+            "tag_color": CYAN,
+            "ref": "apache/arrow#54574 · #54582 · #54684 · iceberg#17914",
+            "title": "Columnar C++ Parquet/compute fixes & per-principal S3V4 signer cache isolation",
+            "meta": "JDBC collation, REST commitTransaction & Spark 4.x readers",
+            "status": "APPROVED",
+            "status_color": AMBER,
+            "merged": False,
+        },
+        {
+            "y": 472,
+            "lane_x": 180,
+            "color": EMERALD,
+            "tag": "CLI & TOOLING",
+            "tag_color": EMERALD,
+            "ref": "kubernetes/kubernetes#144574 · apache/airflow · openSUSE/osc",
+            "title": "Return error instead of panicking on unsortable kubectl --sort-by fields",
+            "meta": "merged Apache Airflow work  ·  active openSUSE/osc CLI fixes",
+            "status": "LGTM",
+            "status_color": CYAN,
+            "merged": False,
+        },
+    ]
+
+    nodes_svg = []
+    # Main vertical trunk
+    nodes_svg.append(
+        f'<line x1="48" y1="62" x2="48" y2="504" stroke="{BORDER}" stroke-width="2.5"/>'
+        f'<line x1="48" y1="62" x2="48" y2="504" stroke="{EMERALD}" stroke-width="1.5" stroke-opacity="0.5" class="trunk-flow"/>'
+    )
+
+    # Branch curves per entry
+    for i, e in enumerate(entries):
+        y = e["y"]
+        lx = e["lane_x"]
+        c = e["color"]
+        sc = e["status_color"]
+        # Branch fork from main spine and merge back (or stay dashed if open)
+        if e["merged"]:
+            path = (
+                f'M 48,{y - 26} C 48,{y - 6} {lx},{y - 20} {lx},{y} '
+                f'C {lx},{y + 20} 48,{y + 6} 48,{y + 26}'
+            )
+            nodes_svg.append(f'<path d="{path}" fill="none" stroke="{c}" stroke-width="2" stroke-opacity="0.85"/>')
+            nodes_svg.append(f'<circle cx="48" cy="{y + 26}" r="4.5" fill="{EMERALD}" stroke="{BG}" stroke-width="1.5"/>')
+        else:
+            path = f'M 48,{y - 26} C 48,{y - 6} {lx},{y - 20} {lx},{y}'
+            nodes_svg.append(f'<path d="{path}" fill="none" stroke="{c}" stroke-width="2" stroke-dasharray="4 4" stroke-opacity="0.85"/>')
+
+        # Commit node on branch lane
+        nodes_svg.append(f'<circle cx="{lx}" cy="{y}" r="6" fill="{BG}" stroke="{c}" stroke-width="2.2"/>')
+        nodes_svg.append(f'<circle cx="{lx}" cy="{y}" r="2.2" fill="{c}"/>')
+
+        # Connector tick to text column
+        nodes_svg.append(f'<line x1="{lx + 8}" y1="{y}" x2="206" y2="{y}" stroke="{BORDER}" stroke-width="1" stroke-dasharray="2 3"/>')
+
+        # Subtle row divider
+        if i < len(entries) - 1:
+            nodes_svg.append(f'<line x1="214" y1="{y + 38}" x2="886" y2="{y + 38}" stroke="{BORDER}" stroke-width="0.8" stroke-opacity="0.65"/>')
+
+        # Entry text
+        nodes_svg.append(
+            f'<g transform="translate(216, {y - 20})">'
+            f'<text x="0" y="10" font-family="{MONO}" font-size="10.5" fill="{DIM}">{html.escape(e["ref"])}</text>'
+            f'<rect x="572" y="-3" width="98" height="18" rx="9" fill="{SURFACE}" stroke="{sc}" stroke-opacity="0.55"/>'
+            f'<text x="621" y="9.5" text-anchor="middle" font-family="{MONO}" font-size="9" font-weight="700" fill="{sc}">{html.escape(e["status"])}</text>'
+            f'<text x="0" y="29" font-family="{SANS}" font-size="14" font-weight="700" fill="{TEXT}">{html.escape(e["title"])}</text>'
+            f'<text x="0" y="46" font-family="{MONO}" font-size="10.5" fill="{MUTED}">{html.escape(e["meta"])}</text>'
+            f'</g>'
+        )
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 536" width="920" height="536" role="img" aria-label="Upstream contribution pipeline git graph">
+  <defs>
+    <style>
+      .trunk-flow {{ stroke-dasharray: 6 10; animation: trunk 2.6s linear infinite; }}
+      @keyframes trunk {{ to {{ stroke-dashoffset: -32; }} }}
+      .live-dot {{ animation: live 2s ease-in-out infinite; }}
+      @keyframes live {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+    </style>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="918.5" height="534.5" rx="16" fill="{BG}" stroke="{BORDER}" stroke-width="1.5"/>
+
+  <!-- Header bar -->
+  <text x="34" y="34" font-family="{MONO}" font-size="11" fill="{EMERALD}" letter-spacing="1">SHIP LOG // GIT GRAPH</text>
+  <text x="886" y="34" text-anchor="end" font-family="{MONO}" font-size="10.5" fill="{DIM}">merged to upstream main  ·  open tracks dashed</text>
+  <line x1="34" y1="48" x2="886" y2="48" stroke="{BORDER}" stroke-width="1"/>
+
+  <!-- Top main HEAD marker -->
+  <circle cx="48" cy="62" r="5" fill="{EMERALD}" class="live-dot"/>
+  <text x="62" y="66" font-family="{MONO}" font-size="10" fill="{EMERALD}">HEAD → main</text>
+
+  {''.join(nodes_svg)}
+
+  <!-- Footer lane legend -->
+  <g transform="translate(216, 514)">
+    <circle cx="4" cy="0" r="3.5" fill="#326ce5"/>
+    <text x="14" y="3.5" font-family="{MONO}" font-size="9.5" fill="{DIM}">kueue</text>
+    <circle cx="72" cy="0" r="3.5" fill="{INDIGO}"/>
+    <text x="82" y="3.5" font-family="{MONO}" font-size="9.5" fill="{DIM}">polaris</text>
+    <circle cx="148" cy="0" r="3.5" fill="{CYAN}"/>
+    <text x="158" y="3.5" font-family="{MONO}" font-size="9.5" fill="{DIM}">iceberg / arrow</text>
+    <circle cx="272" cy="0" r="3.5" fill="{EMERALD}"/>
+    <text x="282" y="3.5" font-family="{MONO}" font-size="9.5" fill="{DIM}">kubectl / airflow / osc</text>
+  </g>
+</svg>
+"""
+    (ASSETS / "pipeline.svg").write_text(svg, encoding="utf-8")
+
+
 def main() -> None:
     data = fetch_github_data()
     write_hero()
-    write_project_card(
-        "card-kueue.svg", "#326ce5", "BACKPORT v0.21",
-        "kubernetes-sigs/kueue", "MultiKueue & TAS Fixes",
-        "Fixed upgrade regression deleting running remote",
-        "workloads (#20670) + consolidated TAS controller tests.",
-        "4 merged PRs", "#21442 cherry-pick ↗",
-    )
-    write_project_card(
-        "card-polaris.svg", INDIGO, "3 MERGED PRs",
-        "apache/polaris", "Catalog & Spark Internals",
-        "Fixed federated pagination edge cases (#6276),",
-        "Spark Closeable cleanup (#6285) & purge batching.",
-        "REST · Spark · Tasks", "view PRs ↗",
-    )
-    write_project_card(
-        "card-data.svg", CYAN, "ACTIVE REVIEW",
-        "apache/iceberg · apache/arrow", "Lakehouse & Columnar C++",
-        "JDBC collation, REST commitTransaction validation,",
-        "Spark 4.x readers + 3 approved C++ Parquet PRs.",
-        "Java · C++ · Spark 4", "view PRs ↗",
-    )
-    write_project_card(
-        "card-tooling.svg", EMERALD, "LGTM + MERGED",
-        "kubectl · airflow · openSUSE/osc", "CLIs & Orchestration",
-        "Prevented kubectl get --sort-by panic (#144574),",
-        "merged Airflow fix & active openSUSE/osc CLI PRs.",
-        "Go · Python · Linux", "view PRs ↗",
-    )
+    write_pipeline()
     write_telemetry(data)
     write_ecosystem_bars(data)
     print("Generated all profile SVGs successfully.")
