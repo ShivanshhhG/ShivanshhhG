@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate bespoke, data-driven SVGs for ShivanshhhG's GitHub profile README."""
 
+import base64
 import html
 import json
 import os
@@ -39,8 +40,23 @@ INDIGO = "#818cf8"
 AMBER = "#f59e0b"
 ROSE = "#f43f5e"
 
-SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif"
-MONO = "'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace"
+SANS = "'Space Grotesk', sans-serif"
+MONO = "'JetBrains Mono', monospace"
+
+
+def embedded_fonts_css() -> str:
+    sg_path = ASSETS / "fonts" / "SpaceGrotesk-700.woff2"
+    jb_path = ASSETS / "fonts" / "JetBrainsMono-700.woff2"
+    if not (sg_path.exists() and jb_path.exists()):
+        return ""
+    sg_b64 = base64.b64encode(sg_path.read_bytes()).decode("ascii")
+    jb_b64 = base64.b64encode(jb_path.read_bytes()).decode("ascii")
+    return (
+        f"@font-face {{ font-family: 'Space Grotesk'; font-weight: 300 800; font-style: normal; "
+        f"src: url('data:font/woff2;base64,{sg_b64}') format('woff2'); }}\n"
+        f"@font-face {{ font-family: 'JetBrains Mono'; font-weight: 400 800; font-style: normal; "
+        f"src: url('data:font/woff2;base64,{jb_b64}') format('woff2'); }}"
+    )
 
 
 def graphql(query: str) -> dict:
@@ -136,6 +152,7 @@ def heat_color(count: int) -> str:
 
 
 def write_hero() -> None:
+    font_css = embedded_fonts_css()
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="920" height="260" role="img" aria-label="Shivansh Goel — Cloud-Native and Data Infra">
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -147,6 +164,7 @@ def write_hero() -> None:
       <stop offset="100%" stop-color="{BG}" stop-opacity="0"/>
     </radialGradient>
     <style>
+      {font_css}
       .sans {{ font-family: {SANS}; }}
       .mono {{ font-family: {MONO}; }}
       .blink {{ animation: blink 2s ease-in-out infinite; }}
@@ -320,7 +338,9 @@ def write_telemetry(data: dict) -> None:
                     f'<text x="{x:.1f}" y="{start_y - 8}" font-family="{MONO}" font-size="9.5" fill="{DIM}">{m_label}</text>'
                 )
 
+    font_css = embedded_fonts_css()
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 264" width="920" height="264" role="img" aria-label="GitHub contribution telemetry and 52-week heatmap">
+  <defs><style>{font_css}</style></defs>
   <rect x="0.75" y="0.75" width="918.5" height="262.5" rx="16" fill="{BG}" stroke="{BORDER}" stroke-width="1.5"/>
 
   <!-- Header -->
@@ -405,7 +425,9 @@ def write_ecosystem_bars(data: dict) -> None:
 
     total_m = sum(r[3] for r in rows)
     total_o = sum(r[4] for r in rows)
+    font_css = embedded_fonts_css()
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 {height}" width="920" height="{height}" role="img" aria-label="Target open source ecosystem PR breakdown">
+  <defs><style>{font_css}</style></defs>
   <rect x="0.75" y="0.75" width="918.5" height="{height - 1.5}" rx="16" fill="{BG}" stroke="{BORDER}" stroke-width="1.5"/>
 
   <text x="34" y="34" font-family="{MONO}" font-size="11" fill="{INDIGO}" letter-spacing="1">ECOSYSTEM // PR FOOTPRINT BY REPO</text>
@@ -554,9 +576,11 @@ def write_pipeline() -> None:
             f'</g>'
         )
 
+    font_css = embedded_fonts_css()
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 536" width="920" height="536" role="img" aria-label="Upstream contribution pipeline git graph">
   <defs>
     <style>
+      {font_css}
       .trunk-flow {{ stroke-dasharray: 6 10; animation: trunk 2.6s linear infinite; }}
       @keyframes trunk {{ to {{ stroke-dashoffset: -32; }} }}
       .live-dot {{ animation: live 2s ease-in-out infinite; }}
