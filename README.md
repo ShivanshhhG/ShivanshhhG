@@ -2,7 +2,7 @@
 
 **Open-source contributor** and second-year B.Tech CS student at Newton School of Technology, Bengaluru (2025–2029).
 
-- **Open source:** **84+ merged pull requests** across cloud-native, lakehouse, and developer tooling ecosystems
+- **Open source:** **85+ merged pull requests** across cloud-native, lakehouse, and developer tooling ecosystems
 - **Focus:** Kubernetes (`Kueue`, `kubectl`, `Kustomize`, `CSI`), Apache (`Polaris`, `Iceberg`, `Arrow`, `Airflow`, `YuniKorn`), and `openSUSE/osc`
 - **Stack:** Go, Python, Java, C++, JavaScript, SQL, React, Node.js, Docker, Linux
 - **Open to:** software engineering internships — reach me at [singaser78@gmail.com](mailto:singaser78@gmail.com)
