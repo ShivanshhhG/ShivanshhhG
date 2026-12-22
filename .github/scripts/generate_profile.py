@@ -162,99 +162,55 @@ def heat_color(count: int) -> str:
     return "#67e8f9"
 
 
-def write_hero(merged_total: int) -> None:
-    font_css = embedded_fonts_css()
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="920" height="260" role="img" aria-label="Shivansh Goel — Cloud-Native and Data Infra">
-  <defs>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="1" fill="#334155" fill-opacity="0.45"/>
-    </pattern>
-    <radialGradient id="hubGlow" cx="76%" cy="50%" r="36%">
-      <stop offset="0%" stop-color="{CYAN}" stop-opacity="0.18"/>
-      <stop offset="55%" stop-color="{INDIGO}" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="{BG}" stop-opacity="0"/>
-    </radialGradient>
-    <style>
-      {font_css}
-      .serif {{ font-family: {SERIF}; }}
-      .mono {{ font-family: {MONO}; }}
-      .blink {{ animation: blink 2s ease-in-out infinite; }}
-      @keyframes blink {{ 0%,100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
-      .dash {{ stroke-dasharray: 4 6; animation: flow 2.4s linear infinite; }}
-      .dash2 {{ stroke-dasharray: 4 6; animation: flow 3.1s linear infinite reverse; }}
-      @keyframes flow {{ to {{ stroke-dashoffset: -20; }} }}
-      .ring {{ animation: pulseRing 3.6s ease-out infinite; transform-origin: 706px 130px; }}
-      @keyframes pulseRing {{ 0% {{ r: 28; opacity: 0.55; }} 100% {{ r: 86; opacity: 0; }} }}
-    </style>
-  </defs>
-
-  <rect x="0" y="0" width="920" height="260" rx="16" fill="{BG}"/>
-  <rect x="0" y="0" width="920" height="260" rx="16" fill="url(#dots)"/>
-  <rect x="0" y="0" width="920" height="260" rx="16" fill="url(#hubGlow)"/>
-  <rect x="0.75" y="0.75" width="918.5" height="258.5" rx="15.25" fill="none" stroke="{BORDER}" stroke-width="1.5"/>
-
-  <!-- Left Editorial Identity (Instrument Serif) -->
-  <g transform="translate(46, 38)">
-    <rect x="0" y="0" width="212" height="24" rx="12" fill="{SURFACE}" stroke="{BORDER}"/>
-    <circle cx="13" cy="12" r="3.6" fill="{EMERALD}" class="blink"/>
-    <text x="24" y="16" class="mono" font-size="10.2" fill="#cbd5e1" letter-spacing="0.4">{merged_total} TOTAL MERGED PRs</text>
-
-    <text x="0" y="92" class="serif" font-size="68" font-weight="400" fill="{TEXT}" letter-spacing="-0.5">Shivansh <tspan font-style="italic" fill="{CYAN}">Goel</tspan></text>
-    <text x="0" y="128" class="serif" font-size="25" font-style="italic" fill="{MUTED}">Cloud-native scheduling, lakehouse catalogs</text>
-    <text x="0" y="156" class="serif" font-size="25" font-style="italic" fill="{MUTED}">&amp; systems tooling in <tspan fill="{TEXT}">Go, Python, Java &amp; C++</tspan>.</text>
-
-    <text x="0" y="190" class="mono" font-size="11" fill="{DIM}">bengaluru, in  ·  b.tech cs @ nst (2025–2029)  ·  @ShivanshhhG</text>
-  </g>
-
-  <!-- Right Live OSS Cluster Topology -->
-  <g>
-    <line x1="706" y1="130" x2="626" y2="54" stroke="#326ce5" stroke-width="1.4" stroke-opacity="0.7" class="dash"/>
-    <line x1="706" y1="130" x2="796" y2="46" stroke="{INDIGO}" stroke-width="1.4" stroke-opacity="0.7" class="dash2"/>
-    <line x1="706" y1="130" x2="848" y2="128" stroke="{CYAN}" stroke-width="1.4" stroke-opacity="0.7" class="dash"/>
-    <line x1="706" y1="130" x2="798" y2="210" stroke="{ROSE}" stroke-width="1.4" stroke-opacity="0.7" class="dash2"/>
-    <line x1="706" y1="130" x2="622" y2="206" stroke="#84cc16" stroke-width="1.4" stroke-opacity="0.65" class="dash"/>
-    <line x1="706" y1="130" x2="574" y2="128" stroke="#60a5fa" stroke-width="1.4" stroke-opacity="0.65" class="dash2"/>
-
-    <circle cx="706" cy="130" r="92" fill="none" stroke="{BORDER}" stroke-dasharray="2 5"/>
-    <circle cx="706" cy="130" r="28" fill="none" stroke="{CYAN}" stroke-width="1" class="ring"/>
-
-    <circle cx="706" cy="130" r="30" fill="{SURFACE}" stroke="{CYAN}" stroke-width="1.8"/>
-    <text x="706" y="126" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="{TEXT}">OSS</text>
-    <text x="706" y="140" text-anchor="middle" class="mono" font-size="9.5" fill="{CYAN}">main</text>
-
-    <g transform="translate(572, 34)">
-      <rect x="0" y="0" width="90" height="28" rx="7" fill="{SURFACE}" stroke="#326ce5" stroke-width="1.2"/>
-      <circle cx="13" cy="14" r="3.5" fill="#326ce5"/>
-      <text x="24" y="18" class="mono" font-size="11" fill="{TEXT}">Kueue</text>
-    </g>
-    <g transform="translate(754, 28)">
-      <rect x="0" y="0" width="96" height="28" rx="7" fill="{SURFACE}" stroke="{INDIGO}" stroke-width="1.2"/>
-      <circle cx="13" cy="14" r="3.5" fill="{INDIGO}"/>
-      <text x="24" y="18" class="mono" font-size="11" fill="{TEXT}">Polaris</text>
-    </g>
-    <g transform="translate(804, 114)">
-      <rect x="0" y="0" width="94" height="28" rx="7" fill="{SURFACE}" stroke="{CYAN}" stroke-width="1.2"/>
-      <circle cx="13" cy="14" r="3.5" fill="{CYAN}"/>
-      <text x="24" y="18" class="mono" font-size="11" fill="{TEXT}">Iceberg</text>
-    </g>
-    <g transform="translate(756, 198)">
-      <rect x="0" y="0" width="88" height="28" rx="7" fill="{SURFACE}" stroke="{ROSE}" stroke-width="1.2"/>
-      <circle cx="13" cy="14" r="3.5" fill="{ROSE}"/>
-      <text x="24" y="18" class="mono" font-size="11" fill="{TEXT}">Arrow</text>
-    </g>
-    <g transform="translate(566, 194)">
-      <rect x="0" y="0" width="102" height="28" rx="7" fill="{SURFACE}" stroke="#84cc16" stroke-width="1.2"/>
-      <circle cx="13" cy="14" r="3.5" fill="#84cc16"/>
-      <text x="24" y="18" class="mono" font-size="11" fill="{TEXT}">openSUSE</text>
-    </g>
-    <g transform="translate(506, 114)">
-      <rect x="0" y="0" width="94" height="28" rx="7" fill="{SURFACE}" stroke="#60a5fa" stroke-width="1.2"/>
-      <circle cx="13" cy="14" r="3.5" fill="#60a5fa"/>
-      <text x="24" y="18" class="mono" font-size="11" fill="{TEXT}">kubectl</text>
-    </g>
-  </g>
-</svg>
-"""
+def write_hero(data: dict) -> None:
+    """Draw one tower per week, using a square-root scale for busy weeks."""
+    import random
+    rng = random.Random(42)
+    weeks = data["user"]["contributionsCollection"]["contributionCalendar"]["weeks"][-52:]
+    totals = [sum(day["contributionCount"] for day in w["contributionDays"]) for w in weeks]
+    peak = max([1] + totals)
+    towers = []
+    for i, total in enumerate(totals):
+        x = 444 + i * 9
+        h = 6 + round(132 * math.sqrt(total / peak))
+        windows = "".join(f'M{x+2} {211-j}h4' for j in range(0, h-5, 5) if rng.random() < .63)
+        color = rng.choice(["#67e8f9", "#c4b5fd", "#ffdfac"])
+        towers.append(f'<g><title>Week of {weeks[i]["contributionDays"][0]["date"]} · {total} contributions</title>'
+                      f'<rect x="{x}" y="{216-h}" width="8" height="{h}" fill="#0b1429"/>'
+                      f'<path d="{windows}" stroke="{color}" stroke-width="2" opacity=".8"/></g>')
+    stars = "".join(f'<circle cx="{rng.randrange(425,913)}" cy="{rng.randrange(10,156)}" r="{rng.choice([.6,1,1.4])}"/>' for _ in range(74))
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="920" height="260" viewBox="0 0 920 260">
+    <defs>
+      <style>{embedded_fonts_css()}
+      @media(prefers-reduced-motion:no-preference){{
+        .stars{{animation:shine 4s ease-in-out infinite alternate}}
+        @keyframes shine{{from{{opacity:.35}}to{{opacity:1}}}}
+        .meteor{{animation:shoot 8s infinite}}
+        @keyframes shoot{{0%{{transform:translate(60px,-30px);opacity:0}}10%{{opacity:1}}28%,100%{{transform:translate(-145px,72px);opacity:0}}}}
+      }}</style>
+      <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101632"/><stop offset=".68" stop-color="#725395"/><stop offset="1" stop-color="#ff997a"/></linearGradient>
+      <linearGradient id="shade"><stop offset=".37" stop-color="#090f1c"/><stop offset=".72" stop-color="#090f1c" stop-opacity="0"/></linearGradient>
+      <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffefbb"/><stop offset="1" stop-color="#ff778c"/></linearGradient>
+      <clipPath id="frame"><rect width="920" height="260" rx="18"/></clipPath>
+    </defs>
+    <g clip-path="url(#frame)">
+      <rect width="920" height="260" fill="#090f1c"/>
+      <rect width="920" height="216" fill="url(#sky)"/>
+      <g class="stars" fill="white">{stars}</g>
+      <path class="meteor" d="M610 57l52 -26 -48 27z" fill="#defaff"/>
+      <circle cx="736" cy="126" r="76" fill="url(#sun)"/>
+      <path d="M410 176L556 108l51 27 59 -26 79 48 97 -53 78 39V216H410Z" fill="#574578"/>
+      <path d="M420 152L594 178l119 -45 76 39 131 -39V216H420Z" fill="#302d59"/>
+      <rect width="920" height="216" fill="url(#shade)"/>
+      {''.join(towers)}
+      <g font-family="{MONO}" font-size="13" letter-spacing="1.4">
+        <text x="38" y="47" fill="#7dd3fc">@ShivanshhhG</text>
+        <text x="38" y="130" font-family="{SERIF}" font-size="81" letter-spacing="-1" fill="#fff">Shivansh <tspan font-style="italic" fill="#9cecf2">Goel</tspan></text>
+        <text x="40" y="173" font-family="Arial,sans-serif" font-size="21" letter-spacing=".3" fill="#d5dcee">Full-stack developer · Open source</text>
+        <text x="40" y="241" fill="#a9bada">BENGALURU, IN</text>
+        <text x="896" y="241" text-anchor="end" fill="#b8cfec" font-size="11">52 WEEKS · ONE TOWER PER WEEK</text>
+      </g>
+    </g></svg>"""
     (ASSETS / "hero.svg").write_text(svg, encoding="utf-8")
 
 
@@ -409,6 +365,8 @@ def write_telemetry(data: dict) -> None:
         if m_key not in seen_months:
             seen_months.add(m_key)
             if wi < 50:
+                if wi == 1 and month_labels:
+                    month_labels.clear()  # Omit a one-week partial month.
                 m_label = datetime.strptime(dt_str, "%Y-%m-%d").strftime("%b")
                 x = start_x + wi * (size + gap)
                 month_labels.append(
@@ -456,7 +414,7 @@ def write_telemetry(data: dict) -> None:
 def main() -> None:
     data = fetch_github_data()
     merged_total = data["user"]["mergedPRs"]["totalCount"]
-    write_hero(merged_total)
+    write_hero(data)
     write_pulse(data)
     write_languages(data)
     write_telemetry(data)

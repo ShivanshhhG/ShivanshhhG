@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="150" viewBox="0 0 440 150">
+ <defs>
+  <radialGradient id="glow" cx=".8" cy=".5" r=".62"><stop stop-color="#c4a1ff" stop-opacity=".24"/><stop offset="1" stop-color="#c4a1ff" stop-opacity="0"/></radialGradient>
+  <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1" fill="#c4a1ff" opacity=".2"/></pattern>
+  <style>@media(prefers-reduced-motion:no-preference){.icon{animation:bob 4.2s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(-5px)}to{transform:translateY(5px)}}}</style>
+ </defs>
+ <rect width="440" height="150" rx="14" fill="#0b1120"/>
+ <rect width="440" height="150" rx="14" fill="url(#glow)"/>
+ <rect x="244" width="196" height="150" rx="14" fill="url(#dots)"/>
+ <text x="23" y="57" font-family="monospace" font-size="14" letter-spacing="1.8" fill="#c4a1ff">QR CODES</text>
+ <text x="21" y="100" font-family="Arial,sans-serif" font-size="33" font-weight="bold" fill="white">QR Generator</text>
+ <g transform="translate(352 75)" color="#c4a1ff"><g class="icon"><g fill="currentColor"><g transform="translate(-39,-39)"><rect width="30" height="30" rx="4" stroke="currentColor" stroke-width="6" fill="none"/><rect x="9" y="9" width="12" height="12"/></g><g transform="translate(9,-39)"><rect width="30" height="30" rx="4" stroke="currentColor" stroke-width="6" fill="none"/><rect x="9" y="9" width="12" height="12"/></g><g transform="translate(-39,9)"><rect width="30" height="30" rx="4" stroke="currentColor" stroke-width="6" fill="none"/><rect x="9" y="9" width="12" height="12"/></g><path d="M6 6h12v12H6zm24 0h12v24H30zM6 30h12V18h12v24H6zm30 6h6v6h-6z"/></g></g></g>
+</svg>

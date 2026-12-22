@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="150" viewBox="0 0 440 150">
+ <defs>
+  <radialGradient id="glow" cx=".8" cy=".5" r=".62"><stop stop-color="#8be8ff" stop-opacity=".24"/><stop offset="1" stop-color="#8be8ff" stop-opacity="0"/></radialGradient>
+  <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1" fill="#8be8ff" opacity=".2"/></pattern>
+  <style>@media(prefers-reduced-motion:no-preference){.icon{animation:bob 3.0s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(-5px)}to{transform:translateY(5px)}}}</style>
+ </defs>
+ <rect width="440" height="150" rx="14" fill="#0b1120"/>
+ <rect width="440" height="150" rx="14" fill="url(#glow)"/>
+ <rect x="244" width="196" height="150" rx="14" fill="url(#dots)"/>
+ <text x="23" y="57" font-family="monospace" font-size="14" letter-spacing="1.8" fill="#8be8ff">HAND TRACKING</text>
+ <text x="21" y="100" font-family="Arial,sans-serif" font-size="33" font-weight="bold" fill="white">Motion Via</text>
+ <g transform="translate(352 75)" color="#8be8ff"><g class="icon"><ellipse rx="53" ry="22" transform="rotate(0)" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse rx="53" ry="22" transform="rotate(18)" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse rx="53" ry="22" transform="rotate(36)" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse rx="53" ry="22" transform="rotate(54)" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse rx="53" ry="22" transform="rotate(72)" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse rx="53" ry="22" transform="rotate(90)" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse rx="53" ry="22" transform="rotate(108)" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse rx="53" ry="22" transform="rotate(126)" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse rx="53" ry="22" transform="rotate(144)" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse rx="53" ry="22" transform="rotate(162)" fill="none" stroke="currentColor" stroke-width="1.4"/><circle r="9" fill="white"/></g></g>
+</svg>
