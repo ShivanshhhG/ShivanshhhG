@@ -111,6 +111,26 @@ def fetch_github_data() -> dict:
         pullRequests(first: 1) {{ totalCount }}
         mergedPRs: pullRequests(states: MERGED, first: 1) {{ totalCount }}
         openPRs: pullRequests(states: OPEN, first: 1) {{ totalCount }}
+        recentPRs: pullRequests(last: 12, orderBy: {{field: CREATED_AT, direction: ASC}}) {{
+          nodes {{
+            number
+            title
+            state
+            createdAt
+            mergedAt
+            repository {{ nameWithOwner }}
+          }}
+        }}
+        repositories(first: 50, ownerAffiliations: OWNER, isFork: false, orderBy: {{field: PUSHED_AT, direction: DESC}}) {{
+          nodes {{
+            languages(first: 8, orderBy: {{field: SIZE, direction: DESC}}) {{
+              edges {{
+                size
+                node {{ name color }}
+              }}
+            }}
+          }}
+        }}
       }}
       {chr(10).join(search_fields)}
     }}
@@ -617,10 +637,185 @@ def write_pipeline() -> None:
     (ASSETS / "pipeline.svg").write_text(svg, encoding="utf-8")
 
 
+def write_pulse(data: dict) -> None:
+    """12-month contribution velocity smooth area chart with peak pin."""
+    font_css = embedded_fonts_css()
+    weeks = data["user"]["contributionsCollection"]["contributionCalendar"]["weeks"][-52:]
+    monthly: dict[str, int] = {}
+    for w in weeks:
+        for d in w["contributionDays"]:
+            ym = d["date"][:7]
+            monthly[ym] = monthly.get(ym, 0) + d["contributionCount"]
+    items = sorted(monthly.items())[-12:]
+    max_v = max((v for _, v in items), default=1) or 1
+
+    # Chart bounds
+    x0, y0, cw, ch = 36, 68, 408, 128
+    step = cw / max(len(items) - 1, 1)
+    pts = [(x0 + i * step, y0 + ch - (v / max_v) * (ch - 14)) for i, (_, v) in enumerate(items)]
+
+    # Smooth quadratic/cubic path
+    path_d = f"M {pts[0][0]:.1f},{pts[0][1]:.1f}"
+    for i in range(1, len(pts)):
+        mx = (pts[i - 1][0] + pts[i][0]) / 2
+        path_d += f" C {mx:.1f},{pts[i - 1][1]:.1f} {mx:.1f},{pts[i][1]:.1f} {pts[i][0]:.1f},{pts[i][1]:.1f}"
+    area_d = f"{path_d} L {pts[-1][0]:.1f},{y0 + ch} L {pts[0][0]:.1f},{y0 + ch} Z"
+
+    peak_i = max(range(len(items)), key=lambda i: items[i][1])
+    px, py = pts[peak_i]
+    peak_m = datetime.strptime(items[peak_i][0], "%Y-%m").strftime("%b")
+    peak_v = items[peak_i][1]
+
+    # Gridlines + month labels + data dots
+    extras = []
+    for frac in (0.25, 0.5, 0.75, 1.0):
+        gy = y0 + ch - frac * (ch - 14)
+        extras.append(f'<line x1="{x0}" y1="{gy:.1f}" x2="{x0 + cw}" y2="{gy:.1f}" stroke="{BORDER}" stroke-width="0.8" stroke-dasharray="2 4"/>')
+    for i, ((ym, v), (cx, cy)) in enumerate(zip(items, pts)):
+        lbl = datetime.strptime(ym, "%Y-%m").strftime("%b")[0]
+        if i % 2 == 0 or i == len(items) - 1:
+            lbl = datetime.strptime(ym, "%Y-%m").strftime("%b")
+        extras.append(f'<text x="{cx:.1f}" y="{y0 + ch + 18}" text-anchor="middle" font-family="{MONO}" font-size="8.8" fill="{DIM}">{lbl}</text>')
+        extras.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3" fill="{BG}" stroke="{CYAN}" stroke-width="1.6"><title>{ym}: {v}</title></circle>')
+
+    avg = round(sum(v for _, v in items) / max(len(items), 1))
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 240" width="472" height="240" role="img" aria-label="12-month contribution velocity chart">
+  <defs>
+    <linearGradient id="pulseFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{CYAN}" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="{CYAN}" stop-opacity="0.01"/>
+    </linearGradient>
+    <style>{font_css}</style>
+  </defs>
+  <rect x="0.75" y="0.75" width="470.5" height="238.5" rx="16" fill="{BG}" stroke="{BORDER}" stroke-width="1.5"/>
+  <text x="24" y="30" font-family="{MONO}" font-size="10.5" fill="{CYAN}" letter-spacing="0.9">VELOCITY // MONTHLY PULSE</text>
+  <text x="448" y="30" text-anchor="end" font-family="{MONO}" font-size="10" fill="{DIM}">avg {avg}/mo</text>
+  <text x="24" y="52" font-family="{SANS}" font-size="15" font-weight="700" fill="{TEXT}">Peak: {peak_m} ({peak_v} contributions)</text>
+
+  {''.join(extras)}
+  <path d="{area_d}" fill="url(#pulseFill)"/>
+  <path d="{path_d}" fill="none" stroke="{CYAN}" stroke-width="2.4" stroke-linecap="round"/>
+
+  <circle cx="{px:.1f}" cy="{py:.1f}" r="5.5" fill="{AMBER}" stroke="{BG}" stroke-width="2"/>
+  <text x="{px:.1f}" y="{max(py - 10, 62):.1f}" text-anchor="middle" font-family="{MONO}" font-size="9.5" font-weight="700" fill="{AMBER}">{peak_v}</text>
+</svg>
+"""
+    (ASSETS / "pulse.svg").write_text(svg, encoding="utf-8")
+
+
+def write_languages(data: dict) -> None:
+    """Radial donut chart of top languages across owned non-fork repos."""
+    import math
+
+    font_css = embedded_fonts_css()
+    totals: dict[str, int] = {}
+    colors: dict[str, str] = {}
+    for repo in data["user"]["repositories"]["nodes"]:
+        for edge in repo["languages"]["edges"]:
+            name = edge["node"]["name"]
+            if name in ("HTML", "CSS", "SCSS"):
+                pass
+            totals[name] = totals.get(name, 0) + edge["size"]
+            colors[name] = edge["node"].get("color") or CYAN
+
+    top = sorted(totals.items(), key=lambda x: x[1], reverse=True)[:6]
+    grand = sum(v for _, v in top) or 1
+
+    # SVG donut arcs via stroke-dasharray
+    cx, cy, r = 104, 134, 62
+    circ = 2 * math.pi * r
+    offset = 0.0
+    arcs = []
+    legend = []
+    for i, (name, sz) in enumerate(top):
+        pct = sz / grand
+        seg = max(pct * circ - 2.5, 1.5)
+        col = colors[name]
+        arcs.append(
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{col}" stroke-width="18" '
+            f'stroke-dasharray="{seg:.2f} {circ:.2f}" stroke-dashoffset="{-offset:.2f}" '
+            f'transform="rotate(-90 {cx} {cy})"/>'
+        )
+        offset += pct * circ
+        ly = 74 + i * 24
+        legend.append(
+            f'<circle cx="206" cy="{ly}" r="4.5" fill="{col}"/>'
+            f'<text x="218" y="{ly + 4}" font-family="{SANS}" font-size="12.5" font-weight="600" fill="{TEXT}">{html.escape(name)}</text>'
+            f'<text x="412" y="{ly + 4}" text-anchor="end" font-family="{MONO}" font-size="11" fill="{MUTED}">{pct * 100:.1f}%</text>'
+        )
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" width="440" height="240" role="img" aria-label="Top programming languages donut chart">
+  <defs><style>{font_css}</style></defs>
+  <rect x="0.75" y="0.75" width="438.5" height="238.5" rx="16" fill="{BG}" stroke="{BORDER}" stroke-width="1.5"/>
+  <text x="24" y="30" font-family="{MONO}" font-size="10.5" fill="{INDIGO}" letter-spacing="0.9">STACK // OWNED REPOS</text>
+  <text x="416" y="30" text-anchor="end" font-family="{MONO}" font-size="10" fill="{DIM}">top {len(top)} langs</text>
+
+  <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#161b26" stroke-width="18"/>
+  {''.join(arcs)}
+  <text x="{cx}" y="{cy - 2}" text-anchor="middle" font-family="{SANS}" font-size="22" font-weight="800" fill="{TEXT}">{len(top)}</text>
+  <text x="{cx}" y="{cy + 14}" text-anchor="middle" font-family="{MONO}" font-size="9" fill="{DIM}">languages</text>
+
+  {''.join(legend)}
+</svg>
+"""
+    (ASSETS / "languages.svg").write_text(svg, encoding="utf-8")
+
+
+def write_feed(data: dict) -> None:
+    """Live recent public PR stream pulled directly from GitHub GraphQL."""
+    font_css = embedded_fonts_css()
+    nodes = list(reversed(data["user"]["recentPRs"]["nodes"]))
+    target_prefixes = ("kubernetes", "apache/", "openSUSE/")
+    filtered = [n for n in nodes if n["repository"]["nameWithOwner"].startswith(target_prefixes)]
+    items = (filtered if len(filtered) >= 5 else nodes)[:5]
+
+    rows_svg = []
+    for i, pr in enumerate(items):
+        y = 66 + i * 38
+        repo = pr["repository"]["nameWithOwner"]
+        num = pr["number"]
+        title = pr["title"]
+        if len(title) > 64:
+            title = title[:61].rstrip() + "..."
+        state = pr["state"]
+        dt = pr["createdAt"][:10]
+        if state == "MERGED":
+            sc, label = EMERALD, "MERGED"
+        elif state == "OPEN":
+            sc, label = INDIGO, "OPEN"
+        else:
+            sc, label = DIM, "CLOSED"
+        if i > 0:
+            rows_svg.append(f'<line x1="34" y1="{y - 12}" x2="886" y2="{y - 12}" stroke="{BORDER}" stroke-width="0.8"/>')
+        rows_svg.append(
+            f'<circle cx="42" cy="{y + 6}" r="4" fill="{sc}"/>'
+            f'<text x="56" y="{y + 10}" font-family="{MONO}" font-size="11" fill="{CYAN}">{html.escape(repo)}#{num}</text>'
+            f'<text x="308" y="{y + 10}" font-family="{SANS}" font-size="12.5" font-weight="500" fill="{TEXT}">{html.escape(title)}</text>'
+            f'<text x="796" y="{y + 10}" text-anchor="end" font-family="{MONO}" font-size="10" fill="{DIM}">{dt}</text>'
+            f'<rect x="812" y="{y - 3}" width="74" height="19" rx="9.5" fill="{SURFACE}" stroke="{sc}" stroke-opacity="0.55"/>'
+            f'<text x="849" y="{y + 9.5}" text-anchor="middle" font-family="{MONO}" font-size="8.8" font-weight="700" fill="{sc}">{label}</text>'
+        )
+
+    height = 66 + len(items) * 38 + 18
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 {height}" width="920" height="{height}" role="img" aria-label="Live recent upstream pull request feed">
+  <defs><style>{font_css}</style></defs>
+  <rect x="0.75" y="0.75" width="918.5" height="{height - 1.5}" rx="16" fill="{BG}" stroke="{BORDER}" stroke-width="1.5"/>
+  <text x="34" y="34" font-family="{MONO}" font-size="11" fill="{AMBER}" letter-spacing="1">LIVE STREAM // RECENT PULL REQUESTS</text>
+  <text x="886" y="34" text-anchor="end" font-family="{MONO}" font-size="10" fill="{DIM}">synced nightly from GitHub GraphQL</text>
+  <line x1="34" y1="48" x2="886" y2="48" stroke="{BORDER}" stroke-width="1"/>
+  {''.join(rows_svg)}
+</svg>
+"""
+    (ASSETS / "feed.svg").write_text(svg, encoding="utf-8")
+
+
 def main() -> None:
     data = fetch_github_data()
     write_hero()
     write_pipeline()
+    write_pulse(data)
+    write_languages(data)
+    write_feed(data)
     write_telemetry(data)
     write_ecosystem_bars(data)
     print("Generated all profile SVGs successfully.")

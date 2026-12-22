@@ -8,6 +8,17 @@
 - **Stack:** Go · Python · Java · C++ · JavaScript · SQL · React · Node.js · Docker · Linux
 - **Open to:** software engineering internships — reach me at [singaser78@gmail.com](mailto:singaser78@gmail.com)
 
+### Live Dashboard
+
+<table>
+  <tr>
+    <td width="52%"><img src="assets/pulse.svg" width="100%" alt="12-month contribution velocity chart"/></td>
+    <td width="48%"><img src="assets/languages.svg" width="100%" alt="Top languages donut chart"/></td>
+  </tr>
+</table>
+
+<img src="assets/feed.svg" width="100%" alt="Live recent upstream pull request stream"/>
+
 ### Ship Log
 
 <img src="assets/pipeline.svg" width="100%" alt="Animated git-graph ship log of upstream Kubernetes, Apache, and openSUSE contributions"/>
@@ -33,7 +44,7 @@
 
 <img src="assets/ecosystem.svg" width="100%" alt="Target open source ecosystem PR breakdown"/>
 
-<sub>All SVGs are generated natively from public GitHub GraphQL data by <a href=".github/scripts/generate_profile.py">generate_profile.py</a> and refreshed nightly — zero third-party image proxies.</sub>
+<sub>All 7 SVGs are generated natively from public GitHub GraphQL data by <a href=".github/scripts/generate_profile.py">generate_profile.py</a> with embedded Space Grotesk &amp; JetBrains Mono fonts — refreshed nightly, zero third-party image proxies.</sub>
 
 <br/>
 
