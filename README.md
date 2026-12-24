@@ -7,16 +7,12 @@ Open to <b>software engineering internships</b>.
 </p>
 
 <p align="center">
-<a href="https://shivanshhhg.github.io/castle-portfolio/"><b>Portfolio</b></a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/shivansh-goel-667193380/">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:singaser78@gmail.com">singaser78@gmail.com</a>
+<a href="https://shivanshhhg.github.io/castle-portfolio/">Portfolio</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/shivansh-goel-667193380/">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:singaser78@gmail.com">singaser78@gmail.com</a>
 </p>
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=go%2Cpython%2Cjava%2Ccpp%2Cjs%2Creact%2Cnodejs%2Cdocker%2Ckubernetes&amp;theme=dark"><img src="https://skillicons.dev/icons?i=go%2Cpython%2Cjava%2Ccpp%2Cjs%2Creact%2Cnodejs%2Cdocker%2Ckubernetes&amp;theme=light" alt="Go, Python, Java, C++, JavaScript, React, Node.js, Docker and Kubernetes"></picture>
 </p>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-portfolio-dark.svg"><img src="assets/title-portfolio-light.svg" width="100%" alt="Portfolio"></picture>
-
-<a href="https://shivanshhhg.github.io/castle-portfolio/"><img src="assets/castle.svg" width="100%" alt="Step inside my portfolio: a dark 3D castle you can walk through to see my work"></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-projects-dark.svg"><img src="assets/title-projects-light.svg" width="100%" alt="Projects"></picture>
 
