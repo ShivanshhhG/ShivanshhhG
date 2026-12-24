@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="412" height="84" viewBox="0 0 412 84" role="img"><title>Email Me</title><style>.b2{opacity:0}
-@media(prefers-reduced-motion:no-preference){
-.b1{animation:tick .5s steps(1) infinite}.b2{animation:tick .5s steps(1) -.25s infinite}
-@keyframes tick{0%{opacity:1}50%,100%{opacity:0}}
-.slam{animation:slam 5s infinite;transform-box:fill-box;transform-origin:center}
-@keyframes slam{0%,86%,100%{transform:none}88%{transform:scale(1.13) rotate(-2deg)}91%{transform:scale(.97)}94%{transform:scale(1.03)}}
-.bob{animation:bob 1.6s steps(4) infinite alternate}@keyframes bob{to{transform:translateY(-9px)}}
-}</style><defs></defs><path d="M3 3H409V81H3Z" fill="#fffdf6" stroke="#121212" stroke-width="6"/><g fill="none" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3"><path d="M130.7 28L115.8 28L112.4 56L127.3 56M114.1 42L126.7 42M137.6 56L141 28L150 45.7L163.4 28L160 56M170.3 56L183 28L188.9 56M175.1 46.7L186.3 46.7M202.6 28L199.2 56M212.8 28L209.5 56L223.5 56M244 56L247.4 28L256.4 45.7L269.8 28L266.4 56M295 28L280 28L276.7 56L291.6 56M278.3 42L290.9 42" stroke="#121212" stroke-width="6.8"/></g><path d="M352 42h30l-10-10m10 10l-10 10" fill="none" stroke="#121212" stroke-width="5"/></svg>
