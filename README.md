@@ -7,7 +7,11 @@ Open to <b>software engineering internships</b>.
 </p>
 
 <p align="center">
-<a href="https://shivanshhhg.github.io/castle-portfolio/">Portfolio</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/shivansh-goel-667193380/">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:singaser78@gmail.com">singaser78@gmail.com</a>
+<a href="https://shivanshhhg.github.io/castle-portfolio/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-portfolio-dark.svg"><img src="assets/link-portfolio-light.svg" height="44" alt="Portfolio"></picture></a>
+&nbsp;
+<a href="https://www.linkedin.com/in/shivansh-goel-667193380/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" height="44" alt="LinkedIn"></picture></a>
+&nbsp;
+<a href="mailto:singaser78@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" height="44" alt="Email singaser78@gmail.com"></picture></a>
 </p>
 
 <p align="center">
