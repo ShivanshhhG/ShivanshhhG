@@ -14,7 +14,7 @@ Open to <b>software engineering internships</b>.
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=go%2Cpython%2Cjava%2Ccpp%2Cjs%2Creact%2Cnodejs%2Cdocker%2Ckubernetes&amp;theme=dark"><img src="https://skillicons.dev/icons?i=go%2Cpython%2Cjava%2Ccpp%2Cjs%2Creact%2Cnodejs%2Cdocker%2Ckubernetes&amp;theme=light" alt="Go, Python, Java, C++, JavaScript, React, Node.js, Docker and Kubernetes"></picture>
 </p>
 
-### Projects
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-projects-dark.svg"><img src="assets/title-projects-light.svg" width="100%" alt="Projects"></picture>
 
 <p align="center">
 <a href="https://motion-via.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/motion-via-dark.svg"><img src="assets/motion-via-light.svg" width="49%" alt="Motion Via: 3D particles you move with your hands"></picture></a>
@@ -23,7 +23,9 @@ Open to <b>software engineering internships</b>.
 <a href="https://qr-code-generator-gamma-bay.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/qr-dark.svg"><img src="assets/qr-light.svg" width="49%" alt="QR Generator: turn any text or link into a QR code"></picture></a>
 </p>
 
-### Open source
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-opensource-dark.svg"><img src="assets/title-opensource-light.svg" width="100%" alt="Open source"></picture>
+
+<a href="https://github.com/search?q=author%3AShivanshhhG+is%3Apr+is%3Amerged&amp;type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/opensource-dark.svg"><img src="assets/opensource-light.svg" width="100%" alt="A constellation of the open-source projects I have merged pull requests in. Bigger stars hold more merged work."></picture></a>
 
 | Project | Merged work |
 | :-- | :-- |
@@ -34,6 +36,8 @@ Open to <b>software engineering internships</b>.
 
 [See all merged pull requests](https://github.com/search?q=author%3AShivanshhhG+is%3Apr+is%3Amerged&type=pullrequests)
 
-### Activity
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-activity-dark.svg"><img src="assets/title-activity-light.svg" width="100%" alt="Activity"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" width="100%" alt="Contributions per week over the past year, with total contributions and merged pull requests"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg"><img src="assets/footer-light.svg" width="100%" alt=""></picture>
