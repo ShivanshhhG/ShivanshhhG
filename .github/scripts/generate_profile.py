@@ -341,7 +341,7 @@ def main():
     data = fetch()
     for theme, t in THEMES.items():
         files = {"banner": banner(t), "activity": activity(t, data), "opensource": starmap(t, data), "footer": footer(t),
-                 **{f"title-{k}": heading(t, v, i) for i, (k, v) in enumerate({"projects": "Projects", "opensource": "Open source", "activity": "Activity"}.items())},
+                 **{f"title-{k}": heading(t, v, i) for i, (k, v) in enumerate({"projects": "Projects", "opensource": "Open source", "activity": "Activity", "portfolio": "Portfolio"}.items())},
                  **{k: card(t, *v) for k, v in ART.items()}}
         for name, art in files.items():
             (ASSETS / f"{name}-{theme}.svg").write_text(art, encoding="utf-8")
